@@ -1,9 +1,9 @@
 ---
+provenance: [sources/2026-11-13-primer-md-fonte-di-verita-del-progetto-family-bot]
+status: in-progress
 timestamp: 2026-11-26
 title: M8.1 — Documenti e menù del nido
 type: Pagina
-provenance: [sources/2026-11-13-primer-md-fonte-di-verita-del-progetto-family-bot]
-status: in-progress
 ---
 # M8.1 — Documenti e menù del nido
 
@@ -51,8 +51,8 @@ Il menù settimanale del nido arriva come **screenshot o PDF** e diventa un dato
 
 ## Cosa manca
 
-- Deploy dell'API e del worker, prova dal telefono con uno screenshot reale e un PDF, tag `v0.12.0`.
-- Le fixture con screenshot reali dei menù del nido (l'app del nido cambia formato): servono prima della prova in cloud.
+- Prova dal telefono con uno screenshot reale e un PDF. Deploy fatto il 2026-11-28: `v0.12.0`, API `family-bot-api-00046-vih` al 100%, worker `family-bot-worker-00028-f4r` con `OPENCODE_API_KEY` e le variabili Document AI/OCR; indici applicati dal job di migrazione.
+- Le fixture con screenshot reali dei menù del nido (l'app del nido cambia formato): servono per la prova in cloud.
 
 ## Riferimenti
 
