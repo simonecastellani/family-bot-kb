@@ -28,7 +28,7 @@ Milestone del progetto e criteri con cui ciascuna si considera chiusa (§11). L'
 | M7.2 | Immagini: OCR gestito (Cloud Vision, `TEXT_DETECTION`, endpoint `eu`), bozza di evento con conferma | Una foto di un volantino produce una proposta; l'immagine non viene conservata — **raggiunto il 2026-11-26** (`v0.11.1`): foto, OCR e duplicati verificati dal telefono; dettagli in [[progetto/m7-2-foto]] |
 | M8 | Menu: documenti su GCS, estrazione menu del nido, piano settimanale, lista della spesa | Piano `draft` → `confirmed`; modifica a linguaggio naturale — **in corso**: M8.1 chiusa, M8.2 nel codice |
 | M8.1 | Documenti su GCS temporanei, menù del nido da PDF e screenshot, estrazione strutturata, file cancellato dopo la lettura | PDF e screenshot diventano `nursery_menus`; su GCS non resta nulla; un volantino non propone il salvataggio — **raggiunto il 2026-11-28** (`v0.12.1`), prova dal telefono riuscita con i giorni 1 e 2 nella stessa settimana; dettagli in [[progetto/m8-1-documenti]] |
-| M8.2 | Piano delle cene `draft`/`confirmed`, generazione da menù del nido e calendario, lista della spesa, preferenze di famiglia | «Preparami il menu» propone sette sere (anche avanzi/fuori), il tap conferma e un secondo tap non riscrive; una settimana confermata non si rigenera — **nel codice 2026-11-28** (`v0.13.0` da rilasciare); dettagli in [[progetto/m8-2-menu]] |
+| M8.2 | Piano delle cene `draft`/`confirmed`, generazione da menù del nido e calendario, lista della spesa, preferenze di famiglia | «Preparami il menu» propone sette sere (anche avanzi/fuori), il tap conferma e un secondo tap non riscrive; una settimana confermata non si rigenera — **progettata 2026-11-28**, non ancora su `main` (`v0.13.0` da rilasciare); dettagli in [[progetto/m8-2-menu]] |
 | M8.3 | Modifica a linguaggio naturale, vista in dashboard, prova dal telefono | «Sposta il pesce a giovedì» cambia solo giovedì; la SPA mostra piano, menù del nido e spesa |
 | M8.4 | Backoffice delle preferenze alimentari (sezione che le modifica) | Richiede di cambiare la regola «dashboard in sola lettura»: route di scrittura autenticate, CORS per i metodi di scrittura, UI e test |
 | M9 | Osservabilità e operatività: OpenTelemetry, dashboard/alert, runbook, strategia di backup | Un errore nel worker è tracciabile end-to-end e genera un alert |
@@ -53,7 +53,7 @@ Per l'use case 4 (gestione della casa) vale la regola generale: il bot **propone
 - **M7.1 — Link** è `done` (2026-11-26), `v0.10.0` (revisione `family-bot-api-00040-goq`): la pagina viene letta una volta e scartata, il contenuto è non fidato e la proposta resta da confermare. La prova dal telefono ha confermato link e pagina ostile; i siti dietro protezione anti-bot (Ticketmaster) rispondono 403 a Cloud Run e per quegli eventi la via è la foto. Dettagli in [[progetto/m7-1-link]].
 - **M7.2 — Foto con OCR** è `done` (2026-11-26), `v0.11.1` (revisione `family-bot-api-00044-yim`): la photo più grande (o l'immagine inviata come file) viene letta da Cloud Vision sull'endpoint `eu`, l'immagine è scartata e il testo è contesto non fidato. La prova dal telefono ha rilevato un evento duplicato, ora intercettato da `FindCalendarDuplicateService`, e la riprova è passata. Dettagli in [[progetto/m7-2-foto]].
 - **M8.1 — Documenti e menù del nido** è chiusa (`done`, 2026-11-28), `v0.12.1` (API `family-bot-api-00048-gaj`, worker `family-bot-worker-00029-jlx`): PDF e screenshot diventano un menù per settimana, il file viene cancellato dopo l'estrazione. La prova dal telefono è passata (giorni 1 e 2 nella stessa settimana) dopo aver corretto l'audience OIDC dei task e il rifiuto delle schermate di un solo giorno. Dettagli in [[progetto/m8-1-documenti]].
-- **M8.2 — Piano delle cene e preferenze** è nel codice (2026-11-28): bozza delle sette sere, spesa derivata, preferenze di famiglia e conferma; mancano deploy, prova in cloud e tag `v0.13.0`. Dettagli in [[progetto/m8-2-menu]].
+- **M8.2 — Piano delle cene e preferenze** è progettata (2026-11-28) e non ancora su `main`: bozza delle sette sere, spesa derivata, preferenze di famiglia e conferma; mancano il merge, il deploy, la prova in cloud e il tag `v0.13.0`. Dettagli in [[progetto/m8-2-menu]].
 - Poi **M8.3** (modifica a linguaggio naturale + vista menu in dashboard) e **M8.4** (backoffice delle preferenze, che richiede di cambiare la regola della dashboard in sola lettura).
 - Il passaggio da una milestone alla successiva si misura con i **criteri di accettazione** della tabella, non con il numero di attività svolte.
 - **M11 — Apprendimento dall'uso** è registrata e non avviata (2026-11-28): si apre dopo M9 e M10, non prima, e va progettata prima di implementare. Dettagli in [[progetto/m11-apprendimento-dall-uso]]. Chores e carico diventano **M12**.
@@ -61,3 +61,19 @@ Per l'use case 4 (gestione della casa) vale la regola generale: il bot **propone
 - Le domande che possono bloccare o rimandare una milestone sono raccolte in [[progetto/questioni-aperte]].
 - Le istruzioni con cui l'agente lavora e la definizione di done sono in [[sviluppo/convenzioni-agenti]].
 - Le regole architetturali non negoziabili sono in [[architettura/regole]].
+
+## Dove vivono le cose
+
+Regola di proprietà (2026-11-29): ogni fatto ha un solo proprietario.
+
+| Fatto | Dove | Quando si aggiorna |
+|---|---|---|
+| Decisioni, invarianti, criteri di accettazione | `{{repo:family-bot}}/primer.md` | quando la decisione è presa |
+| Comandi, vincoli operativi, poche righe di stato | `{{repo:family-bot}}/AGENTS.md` | quando cambia il modo di lavorare |
+| Storia, dettaglio di design, evidenze, runbook | questa KB | durante la milestone |
+| Stato corrente | questa pagina | a ogni cambio di stato |
+
+- In caso di conflitto **il primer vince sulla KB**; la KB vince sulla memoria dell'agente.
+- Una pagina KB **cita** il primer, non lo riscrive: una regola nuova va nel primer nello stesso giro (o alla chiusura).
+- **Uno stato senza commit o tag è una bozza**: una riga chiusa cita tag o revisione; una riga «nel codice» senza un commit su `main` non è uno stato.
+- A ogni chiusura di milestone la pagina elenca quali decisioni sono migrate nel primer e in AGENTS, o dichiara che non ce ne sono. La storia non si duplica in `AGENTS.md`.
