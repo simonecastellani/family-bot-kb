@@ -1,5 +1,12 @@
 # Log
 
+## 2026-11-28T23:55:20Z
+
+concept_batch (3 operation(s)):
+- progetto/m8-3-modifica
+- progetto/roadmap
+- architettura/agente
+
 ## 2026-11-28T23:33:11Z
 
 [progetto] M8.2 chiusa (`done`, 2026-11-29, `v0.13.0`): prova dal telefono riuscita, piano della settimana 30/11 confermato e preferenza «evitare gli gnocchi» salvata. Roadmap aggiornata: M8.3 (modifica a linguaggio naturale + vista menu), M8.4 (backoffice del menù), M8.5 (backoffice delle preferenze); i due backoffice sono separati e richiedono di cambiare la regola della dashboard in sola lettura.

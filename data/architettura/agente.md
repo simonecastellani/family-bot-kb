@@ -11,7 +11,7 @@ L'agente è il livello conversazionale che traduce i messaggi dei membri in oper
 
 ## Tool
 
-- I tool sono **wrapper sottili sui servizi**, non logica di business duplicata: `create_task`, `complete_task`, `snooze_task`, `list_tasks`, `get_week_overview`, `create_event`, `save_nursery_menu`, `plan_week_menu`, `get_week_menu`, `list_shopping_list`, `get_family_preferences`, `save_preferences` e così via.
+- I tool sono **wrapper sottili sui servizi**, non logica di business duplicata: `create_task`, `complete_task`, `snooze_task`, `list_tasks`, `get_week_overview`, `create_event`, `save_nursery_menu`, `plan_week_menu`, `get_week_menu`, `list_shopping_list`, `edit_meal_plan`, `regenerate_meal_plan`, `get_family_preferences`, `save_preferences` e così via.
 - Il **system prompt** include data e ora corrente, fuso orario e il membro che sta scrivendo.
 - Gli output sono **strutturati (Pydantic)** per eventi, task e menu; se l'output non è valido si ritenta.
 - Con i modelli open il function calling è meno solido: date relative e ambiguità vanno testate presto.
@@ -19,7 +19,7 @@ L'agente è il livello conversazionale che traduce i messaggi dei membri in oper
 
 ## Conferme
 
-- **Conferma esplicita** con bottoni inline prima di ogni scrittura su calendario e prima di ogni modifica o cancellazione; dal 2026-11-28 anche per confermare il menù (`menu.confirm`) e aggiornare le preferenze (`preferences.update`). La bozza del menù è un dato di lavoro scritta dal tool, la decisione è il tap ([[progetto/m8-2-menu]]).
+- **Conferma esplicita** con bottoni inline prima di ogni scrittura su calendario e prima di ogni modifica o cancellazione; dal 2026-11-28 anche per confermare il menù (`menu.confirm`), modificarlo (`menu.update`) e aggiornare le preferenze (`preferences.update`). La bozza del menù è un dato di lavoro scritta dal tool, la decisione è il tap ([[progetto/m8-2-menu]]).
 - Il contenuto di link e messaggi inoltrati è **non fidato** (prompt injection): non può innescare una scrittura senza conferma.
 
 ## Registrazione delle run
