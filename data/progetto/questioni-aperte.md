@@ -15,6 +15,8 @@ Domande non ancora risolte, con la condizione o il momento in cui vanno chiuse (
 - **Regioni** — disponibilità dell'edizione Enterprise e applicabilità delle quote gratuite in regioni UE, vicine a Cloud Run.
 - **Strategia di backup/restore** — da definire, dato che non ha uso gratuito.
 - **STT locale (Whisper sull'homelab)** — esperimento in coda alla roadmap: richiederebbe l'eccezione «media verso il server domestico» e un fallback cloud, perché il bot non deve perdere i vocali quando l'homelab è giù. Il confronto va fatto in shadow (trascrive e registra, risponde il cloud) prima di spostare il traffico.
+- **Backoffice delle preferenze (M8.4)** — una sezione che le modifica dal web richiede route di scrittura autenticate e cambia la regola «dashboard in sola lettura» (primer §10): decidere autenticazione, CORS per i metodi di scrittura, UI e test in una milestone dedicata ([[progetto/roadmap]]).
+- **Latenza del piano settimanale** — la generazione è una seconda chiamata al modello dentro il turno: da misurare dal telefono; se supera la finestra del webhook, valutare un turno asincrono o un modello più veloce.
 - **Memoria della conversazione** — i turni sono stateless: una domanda del bot («quando?», «sì o no?») non può avere risposta al turno dopo. Da chiudere in **M10** (dopo M9, vedi [[progetto/roadmap]]): opzioni sul tavolo, i turni recenti già salvati in `agent_runs` (`input_text`, `outcome`) oppure un uso di Cartographer come memoria del sistema. Fino ad allora: il bot non chiude con una domanda secca e le ambiguità si risolvono con bottoni etichettati ([[progetto/m4-7-eventi-ricorrenti]]).
 
 ## Chiuse di recente

@@ -34,6 +34,7 @@ title: Progetto
 - [[progetto/m7-1-link]] — M7.1 — Link
 - [[progetto/m7-2-foto]] — M7.2 — Foto con OCR
 - [[progetto/m8-1-documenti]] — M8.1 — Documenti e menù del nido
+- [[progetto/m8-2-menu]] — M8.2 — Piano delle cene e preferenze
 - [[progetto/questioni-aperte]] — Questioni aperte
 - [[progetto/roadmap]] — Roadmap
 - [[progetto/stack]] — Stack tecnologico

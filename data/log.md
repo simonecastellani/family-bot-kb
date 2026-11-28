@@ -1,5 +1,14 @@
 # Log
 
+## 2026-11-28T22:37:18Z
+
+concept_batch (5 operation(s)):
+- progetto/m8-2-menu
+- progetto/roadmap
+- architettura/modello-dati
+- architettura/agente
+- progetto/questioni-aperte
+
 ## 2026-11-28T19:46:14Z
 
 [progetto] M8.1 chiusa (`done`, 2026-11-28, `v0.12.1`): prova dal telefono riuscita. Tre documenti estratti nella settimana 30/11 con i giorni 1 e 2, nessun oggetto residuo su GCS. Prossima milestone M8.2 (piano delle cene + lista della spesa), da progettare prima di implementare.

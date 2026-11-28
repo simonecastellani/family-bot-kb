@@ -37,7 +37,8 @@ Dal primer §6, "Collection":
 | `calendar_events` | cache da Google: `google_event_id`, `etag`, `start/end`, partecipanti | sync con syncToken |
 | `documents` | file su GCS **temporaneo** + testo OCR + estratto strutturato del menù del nido; stato `stored`/`processing`/`extracted`/`failed` | il file si cancella appena finita l'estrazione (M8.1) |
 | `nursery_menus` | menù del nido per settimana (`_id` = lunedì ISO), giorni uniti dagli estratti dei documenti | una settimana, uno o più screenshot (M8.1) |
-| `meal_plans` | settimana, stato `draft`/`confirmed`, **item incorporati** | M8.2 |
+| `meal_plans` | settimana (`_id` = lunedì), stato `draft`/`confirmed`, **cene incorporate** (`kind` `cook|leftovers|out`, piatto, ingredienti), spesa derivata, snapshot di nido e preferenze | M8.2 |
+| `family_preferences` | un documento `_id = "family"`: allergie (vincolo duro), da evitare, note | M8.2; il backoffice è M8.4 |
 | `agent_runs` | input, tipo, modello, token, esito, **step incorporati** (con cap) | visibile solo ad admin |
 | `audit_events` | actor, source, azione, entità, diff | |
 
