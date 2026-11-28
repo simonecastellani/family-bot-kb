@@ -56,7 +56,7 @@ Per l'use case 4 (gestione della casa) vale la regola generale: il bot **propone
 - **M8.2 — Piano delle cene e preferenze** è nel codice (2026-11-28): bozza delle sette sere, spesa derivata, preferenze di famiglia e conferma; mancano deploy, prova in cloud e tag `v0.13.0`. Dettagli in [[progetto/m8-2-menu]].
 - Poi **M8.3** (modifica a linguaggio naturale + vista menu in dashboard) e **M8.4** (backoffice delle preferenze, che richiede di cambiare la regola della dashboard in sola lettura).
 - Il passaggio da una milestone alla successiva si misura con i **criteri di accettazione** della tabella, non con il numero di attività svolte.
-- **M11 — Apprendimento dall'uso** è registrata (`open`, 2026-11-28): si apre dopo M9 e M10, non prima, e va progettata prima di implementare. Dettagli in [[progetto/m11-apprendimento-dall-uso]]. Chores e carico diventano **M12**.
+- **M11 — Apprendimento dall'uso** è registrata e non avviata (2026-11-28): si apre dopo M9 e M10, non prima, e va progettata prima di implementare. Dettagli in [[progetto/m11-apprendimento-dall-uso]]. Chores e carico diventano **M12**.
 - **M10** non è pianificabile a calendario: si affronta solo dopo settimane di uso reale, e la prima attività è la progettazione, non l'implementazione (§11).
 - Le domande che possono bloccare o rimandare una milestone sono raccolte in [[progetto/questioni-aperte]].
 - Le istruzioni con cui l'agente lavora e la definizione di done sono in [[sviluppo/convenzioni-agenti]].
