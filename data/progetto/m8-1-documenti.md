@@ -1,7 +1,7 @@
 ---
 provenance: [sources/2026-11-13-primer-md-fonte-di-verita-del-progetto-family-bot]
-status: in-progress
-timestamp: 2026-11-26
+status: done
+timestamp: 2026-11-28
 title: M8.1 — Documenti e menù del nido
 type: Pagina
 ---
@@ -51,13 +51,12 @@ Il menù settimanale del nido arriva come **screenshot o PDF** e diventa un dato
 - L'estrazione reale con `deepseek-v4.1-flash` sul testo di un menù di prova restituisce il lunedì corretto e i giorni strutturati.
 - Suite completa verde, `ruff` e `pyright` puliti.
 - 2026-11-28, prova reale dal telefono con due screenshot dell'app: lunedì 30/11 e martedì 1/12. Il primo è stato salvato ed estratto; il secondo è stato rifiutato dal vecchio prompt («un solo giorno»), corretto in `v0.12.1`.
-- Il primo documento è rimasto `stored` e il worker ha risposto **401** per cinque tentativi: `_authorize` usava la base del worker invece dell'URL completo del task. Con `v0.12.1` il documento è stato riaccodato a mano e il worker ha risposto `200`: `documents` è `extracted`, `nursery_menus` ha il giorno 1 e l'oggetto su GCS non c'è più.
+- Il primo documento è rimasto `stored` e il worker ha risposto **401** per cinque tentativi: `_authorize` usava la base del worker invece dell'URL completo del task. Con `v0.12.1` il documento è stato riaccodato a mano e il worker ha risposto `200`.
+- Chiusura (2026-11-28): dopo il nuovo prompt l'utente ha rimandato le schermate; `nursery_menus` della settimana 30/11 ha i giorni 1 e 2 da tre documenti, tutti `extracted` con `object_key` nullo, e su GCS non resta nessun oggetto. Prova dal telefono riuscita.
 
-## Cosa manca
+## Chiusura
 
-- Rimandare lo screenshot di martedì 1/12 col nuovo prompt, verificare «Ho aggiunto martedì 01/12…» e chiudere la prova dal telefono di M8.1.
-- Le fixture con screenshot reali dei menù del nido: i due screenshot contengono il nome del bambino e non vanno nel repo; serve una versione sintetica o ritagliata.
-- Deploy: `v0.12.0` (API `family-bot-api-00046-vih`, worker `family-bot-worker-00028-f4r`) e `v0.12.1` (`00048-gaj`, worker `00029-jlx`) con il fix dell'audience.
+Chiusa il 2026-11-28 (`done`, `v0.12.1`), con la prova dal telefono. Le fixture con screenshot reali non vanno nel repo (contengono il nome del bambino): per M8.2 serve una versione sintetica o ritagliata. Il prossimo lavoro è M8.2 (piano delle cene `draft`/`confirmed` + lista della spesa), da progettare prima di implementare.
 
 ## Riferimenti
 
