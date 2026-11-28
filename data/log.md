@@ -1,5 +1,12 @@
 # Log
 
+## 2026-11-28T23:33:02Z
+
+concept_batch (3 operation(s)):
+- progetto/m8-2-menu
+- progetto/roadmap
+- progetto/questioni-aperte
+
 ## 2026-11-28T23:04:21Z
 
 concept_patch: progetto/roadmap

@@ -1,9 +1,9 @@
 ---
-timestamp: 2026-11-28
+timestamp: 2026-11-29
 title: M8.2 — Piano delle cene e preferenze
 type: Pagina
 provenance: [sources/2026-11-13-primer-md-fonte-di-verita-del-progetto-family-bot]
-status: in-progress
+status: done
 ---
 # M8.2 — Piano delle cene e preferenze
 
@@ -35,12 +35,11 @@ Il bot prepara la **bozza** delle cene di una settimana (sette sere, anche avanz
 
 - Suite completa verde, `ruff` e `pyright` puliti; contract test dei due repository.
 - Smoke test con il provider reale: settimana 30/11 con il nido di lunedì e martedì, dentista il mercoledì, «senza pesce»; il piano propone sette sere, avanzi mercoledì, nessun pesce, e la spesa deduplicata.
+- Prova dal telefono (2026-11-29): piano della settimana 30/11 confermato e preferenza «evitare gli gnocchi» salvata; la settimana già confermata non si rigenera.
 
-## Cosa manca
+## Chiusura
 
-- Deploy, prova dal telefono e tag `v0.13.0`.
-- M8.3: modifica a linguaggio naturale di un piano confermato e vista menu in dashboard.
-- M8.4: backoffice delle preferenze, con la decisione sulla scrittura dal web.
+Chiusa il 2026-11-29 (`done`, `v0.13.0`) con la prova dal telefono. Il prossimo lavoro è **M8.3** (modifica a linguaggio naturale di un piano confermato + vista menu in dashboard). Il backoffice è diviso in due milestone: **M8.4** per il menù e **M8.5** per le preferenze, entrambe da progettare e con la regola «dashboard in sola lettura» da cambiare.
 
 ## Riferimenti
 
