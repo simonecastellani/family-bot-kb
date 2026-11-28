@@ -1,5 +1,11 @@
 # Log
 
+## 2026-11-28T17:16:07Z
+
+concept_batch (2 operation(s)):
+- progetto/m8-1-documenti
+- progetto/roadmap
+
 ## 2026-11-28T15:24:34Z
 
 concept_write: progetto/m8-1-documenti

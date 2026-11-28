@@ -42,17 +42,22 @@ Il menù settimanale del nido arriva come **screenshot o PDF** e diventa un dato
 - **Solo il tap conserva**: uno screenshot di volantino non propone il salvataggio, un menù sì; nessuna immagine viene scritta su GCS senza conferma.
 - **Settimana obbligatoria**: se né il testo né la didascalia dicono la settimana, il documento fallisce e il bot chiede di rimandarlo con la settimana scritta; non inventa una data.
 - **Due screenshot della stessa settimana si uniscono** per giorno: vince il documento più recente per i giorni che porta, gli altri restano.
+- **Un giorno per schermata**: l'app del nido mostra un giorno per volta; una schermata con un solo giorno è salvabile e si somma alle altre nella stessa settimana. L'interfaccia dell'app (ora, batteria, «Il pranzo non è ancora stato compilato», nome del bambino) non è contenuto del menù e si ignora.
+- **OIDC dei task**: Cloud Tasks mette nell'audience l'URL completo del target, percorso incluso; il worker verifica quello (e la base come ripiego). Il primo task reale è stato respinto 401 cinque volte prima di accorgersene.
 
-## Verifiche fatte (2026-11-26)
+## Verifiche fatte (2026-11-26/28)
 
 - `documentai.googleapis.com` abilitata e processor `family-bot-menu` creato via REST; una chiamata con token impersonato del worker risponde `200` e legge un PDF di prova.
 - L'estrazione reale con `deepseek-v4.1-flash` sul testo di un menù di prova restituisce il lunedì corretto e i giorni strutturati.
 - Suite completa verde, `ruff` e `pyright` puliti.
+- 2026-11-28, prova reale dal telefono con due screenshot dell'app: lunedì 30/11 e martedì 1/12. Il primo è stato salvato ed estratto; il secondo è stato rifiutato dal vecchio prompt («un solo giorno»), corretto in `v0.12.1`.
+- Il primo documento è rimasto `stored` e il worker ha risposto **401** per cinque tentativi: `_authorize` usava la base del worker invece dell'URL completo del task. Con `v0.12.1` il documento è stato riaccodato a mano e il worker ha risposto `200`: `documents` è `extracted`, `nursery_menus` ha il giorno 1 e l'oggetto su GCS non c'è più.
 
 ## Cosa manca
 
-- Prova dal telefono con uno screenshot reale e un PDF. Deploy fatto il 2026-11-28: `v0.12.0`, API `family-bot-api-00046-vih` al 100%, worker `family-bot-worker-00028-f4r` con `OPENCODE_API_KEY` e le variabili Document AI/OCR; indici applicati dal job di migrazione.
-- Le fixture con screenshot reali dei menù del nido (l'app del nido cambia formato): servono per la prova in cloud.
+- Rimandare lo screenshot di martedì 1/12 col nuovo prompt, verificare «Ho aggiunto martedì 01/12…» e chiudere la prova dal telefono di M8.1.
+- Le fixture con screenshot reali dei menù del nido: i due screenshot contengono il nome del bambino e non vanno nel repo; serve una versione sintetica o ritagliata.
+- Deploy: `v0.12.0` (API `family-bot-api-00046-vih`, worker `family-bot-worker-00028-f4r`) e `v0.12.1` (`00048-gaj`, worker `00029-jlx`) con il fix dell'audience.
 
 ## Riferimenti
 
