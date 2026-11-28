@@ -23,6 +23,7 @@ title: Progetto
 - [[progetto/overview]] — Panoramica del progetto
 ### Pagina
 - [[progetto/m1-task-core]] — M1 — Task core
+- [[progetto/m11-apprendimento-dall-uso]] — M11 — Apprendimento dall'uso
 - [[progetto/m2-deploy-telegram-agente]] — M2 — Deploy, Telegram e agente
 - [[progetto/m3-promemoria-event-driven]] — M3 — Promemoria event-driven
 - [[progetto/m4-google-calendar]] — M4 — Google Calendar

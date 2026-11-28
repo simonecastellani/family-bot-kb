@@ -1,5 +1,13 @@
 # Log
 
+## 2026-11-28T22:51:55Z
+
+concept_batch (4 operation(s)):
+- progetto/m11-apprendimento-dall-uso
+- progetto/roadmap
+- architettura/agente
+- progetto/m4-5-routing-locale
+
 ## 2026-11-28T22:37:28Z
 
 [progetto] M8.2 nel codice (2026-11-28): piano delle sette sere con avanzi/fuori, spesa derivata dagli ingredienti, preferenze di famiglia (`family_preferences`) aggiornate dal bot solo su «ricorda che…», conferma con `menu.confirm`. Smoke test reale del planner riuscito (nido, dentista, senza pesce). Mancano deploy, prova dal telefono e `v0.13.0`; il backoffice delle preferenze è M8.4 e cambia la regola della dashboard in sola lettura.

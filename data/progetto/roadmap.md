@@ -33,7 +33,8 @@ Milestone del progetto e criteri con cui ciascuna si considera chiusa (§11). L'
 | M8.4 | Backoffice delle preferenze alimentari (sezione che le modifica) | Richiede di cambiare la regola «dashboard in sola lettura»: route di scrittura autenticate, CORS per i metodi di scrittura, UI e test |
 | M9 | Osservabilità e operatività: OpenTelemetry, dashboard/alert, runbook, strategia di backup | Un errore nel worker è tracciabile end-to-end e genera un alert |
 | M10 | Memoria della conversazione: contesto breve dei turni precedenti, da valutare anche con Cartographer come memoria del sistema | Il bot può rispondere a una propria domanda al turno dopo; finestra breve e costo misurato |
-| M11 | *(Dopo settimane di uso)* Chores e carico: **prima progetta**, poi implementa | Carico calcolato da funzione deterministica; l'LLM propone e motiva |
+| M11 | Apprendimento dall'uso: esiti derivati, set golden ed `agent_eval`, report settimanale, fatti appresi, candidati di prompt ed esempi | ≥90% dei run etichettati e 50 casi golden; ogni modifica al prompt passa il gate; ≥3 modifiche promosse senza regressioni; il router al gate o rinvio esplicito — dettagli in [[progetto/m11-apprendimento-dall-uso]] |
+| M12 | *(Dopo settimane di uso)* Chores e carico: **prima progetta**, poi implementa | Carico calcolato da funzione deterministica; l'LLM propone e motiva |
 
 Per l'use case 4 (gestione della casa) vale la regola generale: il bot **propone**, ogni membro **conferma** (§11).
 
@@ -55,6 +56,7 @@ Per l'use case 4 (gestione della casa) vale la regola generale: il bot **propone
 - **M8.2 — Piano delle cene e preferenze** è nel codice (2026-11-28): bozza delle sette sere, spesa derivata, preferenze di famiglia e conferma; mancano deploy, prova in cloud e tag `v0.13.0`. Dettagli in [[progetto/m8-2-menu]].
 - Poi **M8.3** (modifica a linguaggio naturale + vista menu in dashboard) e **M8.4** (backoffice delle preferenze, che richiede di cambiare la regola della dashboard in sola lettura).
 - Il passaggio da una milestone alla successiva si misura con i **criteri di accettazione** della tabella, non con il numero di attività svolte.
+- **M11 — Apprendimento dall'uso** è registrata (`open`, 2026-11-28): si apre dopo M9 e M10, non prima, e va progettata prima di implementare. Dettagli in [[progetto/m11-apprendimento-dall-uso]]. Chores e carico diventano **M12**.
 - **M10** non è pianificabile a calendario: si affronta solo dopo settimane di uso reale, e la prima attività è la progettazione, non l'implementazione (§11).
 - Le domande che possono bloccare o rimandare una milestone sono raccolte in [[progetto/questioni-aperte]].
 - Le istruzioni con cui l'agente lavora e la definizione di done sono in [[sviluppo/convenzioni-agenti]].

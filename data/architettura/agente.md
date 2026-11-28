@@ -26,6 +26,8 @@ L'agente è il livello conversazionale che traduce i messaggi dei membri in oper
 
 Ogni run dell'agente è registrata in `agent_runs` **dal primo giorno**: la registrazione non è un'aggiunta successiva, fa parte del funzionamento normale.
 
+Da M11 la registrazione alimenta anche il ciclo di apprendimento (esito derivato, correzione, fatti appresi), con il gate del set golden: [[progetto/m11-apprendimento-dall-uso]].
+
 
 ## Meccanismo della conferma (M2)
 
