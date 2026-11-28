@@ -1,5 +1,9 @@
 # Log
 
+## 2026-11-28T17:16:16Z
+
+[progetto] v0.12.1 riuscita: deploy API/release `00048-gaj` e worker `00029-jlx`. Il primo task Cloud Tasks reale era stato respinto 401 cinque volte perché l'audience OIDC include il percorso; corretto `_authorize`. Il documento di lunedì 30/11 è stato riaccodato a mano, il worker ha risposto 200, `documents` è `extracted`, `nursery_menus` ha il giorno 1 e l'oggetto su GCS è sparito. Resta da rimandare lo screenshot di martedì col nuovo prompt.
+
 ## 2026-11-28T17:16:07Z
 
 concept_batch (2 operation(s)):
