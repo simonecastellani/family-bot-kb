@@ -37,6 +37,7 @@ title: Progetto
 - [[progetto/m8-1-documenti]] — M8.1 — Documenti e menù del nido
 - [[progetto/m8-2-menu]] — M8.2 — Piano delle cene e preferenze
 - [[progetto/m8-3-modifica]] — M8.3 — Modifica del menù e vista dashboard
+- [[progetto/m9-osservabilita]] — M9 — Osservabilità e operatività
 - [[progetto/questioni-aperte]] — Questioni aperte
 - [[progetto/roadmap]] — Roadmap
 - [[progetto/stack]] — Stack tecnologico

@@ -27,7 +27,7 @@ Un menù **già confermato** si modifica in chat («sposta il pesce a giovedì»
 - **Rigenerazione in M8.3**: il tap scrive la nuova versione, che resta confermata.
 - **La dashboard mostra anche la bozza**, con l'etichetta; il piano confermato è la decisione, la bozza è ciò che il bot ha proposto.
 - **Settimana corrente** come apertura, con frecce.
-- La modifica dal **web** resta M8.4 (menù) e M8.5 (preferenze), perché cambia la regola «dashboard in sola lettura».
+- La modifica dal **web** resta M12.1 (menù) e M12.2 (preferenze), perché cambia la regola «dashboard in sola lettura».
 
 ## Chiusura
 
