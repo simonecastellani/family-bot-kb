@@ -1,7 +1,7 @@
 ---
 type: Pagina
 provenance: [sources/2026-11-13-primer-md-fonte-di-verita-del-progetto-family-bot]
-status: in-progress
+status: done
 timestamp: 2026-11-29
 title: M8.3 — Modifica del menù e vista dashboard
 ---
@@ -29,10 +29,9 @@ Un menù **già confermato** si modifica in chat («sposta il pesce a giovedì»
 - **Settimana corrente** come apertura, con frecce.
 - La modifica dal **web** resta M8.4 (menù) e M8.5 (preferenze), perché cambia la regola «dashboard in sola lettura».
 
-## Cosa manca
+## Chiusura
 
-- Deploy, prova dal telefono (modifica, rigenerazione, vista) e tag `v0.14.0`.
-- M8.4/M8.5: backoffice del menù e delle preferenze, con la decisione sulla scrittura dal web.
+Chiusa il 2026-11-29 (`done`, `v0.14.0`) con la prova dal telefono: modifica, rigenerazione e vista dashboard. Il piano 30/11 è alla versione 6 dopo le prove. Prossime **M8.4** (backoffice del menù) e **M8.5** (backoffice delle preferenze), con la decisione sulla scrittura dal web.
 
 ## Riferimenti
 
