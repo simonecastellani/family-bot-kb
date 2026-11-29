@@ -1,5 +1,9 @@
 # Log
 
+## 2026-11-29T14:03:27Z
+
+[progetto] M9 pianificata e salvata in `progetto/m9-osservabilita`: M9.1 tracciamento end-to-end (OTel, Cloud Trace, traceparent nei task) e M9.2 alert/dashboard/runbook, con il free tier verificato (trace 2,5M span, uptime 1M esecuzioni, email gratis; alert log-based per restare a costo zero dopo il 2027). Backup rimandato. Roadmap riordinata: M8 chiusa, M11 apprendimento resta, backoffice diventa M12.1/M12.2, chores M13 in fondo. Prossima implementazione: M9.1.
+
 ## 2026-11-29T14:03:04Z
 
 concept_batch (4 operation(s)):
