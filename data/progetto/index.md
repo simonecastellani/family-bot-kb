@@ -22,6 +22,7 @@ title: Progetto
 ### Overview
 - [[progetto/overview]] — Panoramica del progetto
 ### Pagina
+- [[progetto/idee-evolutive]] — Idee ed evolutive
 - [[progetto/m1-task-core]] — M1 — Task core
 - [[progetto/m11-apprendimento-dall-uso]] — M11 — Apprendimento dall'uso
 - [[progetto/m2-deploy-telegram-agente]] — M2 — Deploy, Telegram e agente

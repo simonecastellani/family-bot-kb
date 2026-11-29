@@ -65,6 +65,13 @@ Per l'use case 4 (gestione della casa) vale la regola generale: il bot **propone
 - Le istruzioni con cui l'agente lavora e la definizione di done sono in [[sviluppo/convenzioni-agenti]].
 - Le regole architetturali non negoziabili sono in [[architettura/regole]].
 
+## Idee non pianificate
+
+Le idee di prodotto non ancora pianificate non entrano nella tabella: stanno in
+[[progetto/idee-evolutive]] e nell'elenco canonico
+`{{repo:family-bot}}/docs/idee-evolutive.md`. Non hanno numeri di milestone né
+versioni; si promuovono qui solo quando diventano lavoro.
+
 ## Dove vivono le cose
 
 Regola di proprietà (2026-11-29): ogni fatto ha un solo proprietario.
