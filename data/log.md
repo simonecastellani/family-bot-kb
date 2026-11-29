@@ -1,5 +1,9 @@
 # Log
 
+## 2026-11-29T23:36:10Z
+
+concept_patch: progetto/m9-osservabilita
+
 ## 2026-11-29T14:34:22Z
 
 concept_batch (2 operation(s)):
