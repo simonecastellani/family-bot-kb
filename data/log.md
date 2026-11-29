@@ -1,5 +1,9 @@
 # Log
 
+## 2026-11-29T08:34:06Z
+
+[progetto] M8.3 chiusa (`done`, 2026-11-29, `v0.14.0`): prova dal telefono riuscita per modifica, rigenerazione e vista dashboard; il piano 30/11 è alla versione 6. La SPA è pubblicata con la vista menu tollerante a un'API più vecchia. Prossime M8.4 (backoffice del menù) e M8.5 (backoffice delle preferenze), che richiedono di cambiare la regola della dashboard in sola lettura.
+
 ## 2026-11-29T08:34:00Z
 
 concept_batch (2 operation(s)):
