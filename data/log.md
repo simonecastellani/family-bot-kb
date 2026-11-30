@@ -1,5 +1,10 @@
 # Log
 
+## 2026-11-30T22:25:38Z
+
+concept_batch (1 operation(s)):
+- progetto/roadmap
+
 ## 2026-11-30T22:25:23Z
 
 concept_write: progetto/m10-memoria
