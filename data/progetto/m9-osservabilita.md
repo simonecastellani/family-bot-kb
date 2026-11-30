@@ -57,7 +57,7 @@ Decisione: alert log-based e uptime per restare a costo zero anche dopo settembr
 ## Stato
 
 - **M9.1 `done`** (2026-11-29, `v0.15.0`): tracce OTel verso Cloud Trace, log correlati, `traceparent` nei task, `agent_runs.trace_id` e link «Traccia»; prova dal telefono riuscita.
-- **M9.2 implementata** (2026-11-30, `v0.16.0`): canale email, uptime `/livez` e `/readyz`, sei policy log-based, dashboard `Family Bot` e `docs/runbook.md`; l'email della prova controllata (403 su `/internal/documents`) è da confermare. La prima versione delle policy uptime era invertita (`COMPARISON_LT 1` su `REDUCE_COUNT_FALSE`) e ha aperto due incidenti con i check verdi, poi chiusi; ora usa `COMPARISON_GT 0`.
+- **M9.2 `done`** (2026-11-30, `v0.16.0`): canale email, uptime `/livez` e `/readyz`, sei policy log-based, dashboard `Family Bot` e `docs/runbook.md`; l'email della prova controllata (403 su `/internal/documents`) è arrivata. La prima versione delle policy uptime era invertita (`COMPARISON_LT 1` su `REDUCE_COUNT_FALSE`) e ha aperto due incidenti con i check verdi, poi chiusi; ora usa `COMPARISON_GT 0`.
 
 ## Riferimenti
 
