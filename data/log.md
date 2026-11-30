@@ -1,5 +1,9 @@
 # Log
 
+## 2026-11-30T00:19:15Z
+
+concept_patch: progetto/roadmap
+
 ## 2026-11-30T00:19:05Z
 
 concept_patch: progetto/m9-osservabilita
