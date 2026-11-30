@@ -24,6 +24,7 @@ title: Progetto
 ### Pagina
 - [[progetto/idee-evolutive]] — Idee ed evolutive
 - [[progetto/m1-task-core]] — M1 — Task core
+- [[progetto/m10-memoria]] — M10 — Memoria della conversazione
 - [[progetto/m11-apprendimento-dall-uso]] — M11 — Apprendimento dall'uso
 - [[progetto/m2-deploy-telegram-agente]] — M2 — Deploy, Telegram e agente
 - [[progetto/m3-promemoria-event-driven]] — M3 — Promemoria event-driven
