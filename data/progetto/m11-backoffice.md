@@ -9,6 +9,8 @@ type: Pagina
 
 **Stato: in corso (API).** Registrata il 2026-12-02 scambiandola con l'apprendimento (ora [[progetto/m12-apprendimento-dall-uso]]): la modifica dal web non dipende dall'anello di apprendimento, e M12 parte poi con più dati d'uso. Una milestone alla volta ([[progetto/roadmap]]). M11.1 e M11.2 si preparano come **API**; la UI di modifica è **M11.3**, in una fase separata con le skill di prototipazione fornite dall'operatore.
 
+Le API M11.1/M11.2 sono nel codice dal commit `9decac6` (2026-12-02): route `PATCH`, `swap`, `expected_version`, audit `WEB`, CORS, test e documentazione. La UI resta M11.3.
+
 ## Obiettivo
 
 Portare nella dashboard due sezioni che **modificano** dati già programmati — menù e preferenze — cambiando in modo esplicito la regola «dashboard in sola lettura». Il criterio di accettazione è nella roadmap.

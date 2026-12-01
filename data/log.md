@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-01T23:49:11Z
+
+concept_patch: progetto/m11-backoffice
+
 ## 2026-12-01T23:41:02Z
 
 concept_batch (2 operation(s)):
