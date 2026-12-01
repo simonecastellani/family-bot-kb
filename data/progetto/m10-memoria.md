@@ -1,7 +1,7 @@
 ---
 provenance: [sources/2026-11-13-primer-md-fonte-di-verita-del-progetto-family-bot]
-status: in-progress
-timestamp: 2026-11-30
+status: done
+timestamp: 2026-12-01
 title: M10 — Memoria della conversazione
 type: Pagina
 ---
@@ -34,9 +34,9 @@ Il bot deve poter fare una **domanda breve** e capire la risposta al turno dopo,
 - Unit: finestra, tetti, chat diversa, run fallito, run corrente escluso, annotazione, nomi, troncamento.
 - Integrazione: un secondo turno riceve la domanda del primo; il retry correttivo conserva la history.
 - Contract: query per chat e indice su MongoDB reale.
-- Prova dal telefono e **costo misurato** (token di input mediani con memoria on/off): ancora da fare, insieme a `v0.17.0`.
+- **Prova dal telefono riuscita il 2026-12-01**: il bot mantiene il filo degli ultimi messaggi. Il costo è attribuito per run in `agent_runs.memory_messages` e visibile nel log agente insieme ai token di input.
 
 ## Aperto
 
-- Misurare il costo reale e decidere se 30 minuti / 8 messaggi sono la finestra giusta.
-- Se la qualità delle domande di chiarimento è bassa, valutare un prompt più stretto prima di allargare la finestra.
+- Dopo qualche settimana d'uso, leggere dal log agente la distribuzione di `memory_messages` e dei token e decidere se 30 minuti / 8 messaggi sono la finestra giusta.
+- Se la qualità delle domande di chiarimento è bassa, stringere il prompt prima di allargare la finestra.

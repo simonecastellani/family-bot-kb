@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-01T12:05:15Z
+
+concept_patch: progetto/m10-memoria
+
 ## 2026-11-30T22:25:38Z
 
 concept_batch (1 operation(s)):
