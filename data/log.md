@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-01T23:19:27Z
+
+concept_write: progetto/m12-apprendimento-dall-uso
+
 ## 2026-12-01T23:19:03Z
 
 concept_move (1 move(s)):
