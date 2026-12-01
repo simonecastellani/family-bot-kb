@@ -1,5 +1,11 @@
 # Log
 
+## 2026-12-01T23:41:02Z
+
+concept_batch (2 operation(s)):
+- progetto/m11-backoffice
+- progetto/roadmap
+
 ## 2026-12-01T23:20:38Z
 
 concept_batch (6 operation(s)):

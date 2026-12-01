@@ -7,7 +7,7 @@ type: Pagina
 ---
 # M11 — Backoffice del menù e delle preferenze
 
-**Stato: aperta, non avviata.** Registrata il 2026-12-02 scambiandola con l'apprendimento (ora [[progetto/m12-apprendimento-dall-uso]]): la modifica dal web non dipende dall'anello di apprendimento, e M12 parte poi con più dati d'uso. Una milestone alla volta ([[progetto/roadmap]]).
+**Stato: in corso (API).** Registrata il 2026-12-02 scambiandola con l'apprendimento (ora [[progetto/m12-apprendimento-dall-uso]]): la modifica dal web non dipende dall'anello di apprendimento, e M12 parte poi con più dati d'uso. Una milestone alla volta ([[progetto/roadmap]]). M11.1 e M11.2 si preparano come **API**; la UI di modifica è **M11.3**, in una fase separata con le skill di prototipazione fornite dall'operatore.
 
 ## Obiettivo
 
@@ -20,6 +20,8 @@ Portare nella dashboard due sezioni che **modificano** dati già programmati —
 - CORS con allowlist `DASHBOARD_ORIGINS` e metodi espliciti `GET`, `PATCH` (più `OPTIONS`); nessuna credenziale.
 - Ogni scrittura produce `audit_events` con `Actor.source = WEB`.
 - Concorrenza ottimistica: la UI manda `expected_version`; `409` significa che il dato è cambiato e si ricarica.
+- Lo scambio di due sere è un'operazione del servizio (`swap: [giornoA, giornoB]`), non due modifiche copiate dalla UI: così si scambiano anche le note.
+- Una nuova allergia dal web **non** riscrive un piano già confermato e non blocca il salvataggio: la UI avvisa che vale dai menù successivi (M11.3).
 - DOM con `textContent`, CSP invariata, nessun segreto in `VITE_*`.
 
 ## M11.1 — Menù (`v0.18.0`)
@@ -28,31 +30,42 @@ Perimetro: solo un piano **confermato**; una bozza resta in sola lettura finché
 
 Contratto:
 
-- `PATCH /api/v1/menu/{plan_id}` con `{expected_version, changes[]}` → `MealPlanDTO` aggiornato, spesa ricalcolata dal servizio.
+- `PATCH /api/v1/menu/{plan_id}` con `{expected_version, changes[]}` oppure `{expected_version, swap: [giornoA, giornoB]}` → `MealPlanDTO` aggiornato, spesa ricalcolata dal servizio. Il body **non** accetta `draft`: «rigenera» resta solo in chat.
+- `changes[]` copre «togli» (`kind` avanzi/fuori) e «metti» (piatto e ingredienti); `swap` scambia le cene intere. Una modifica che cambia piatto o tipo può azzerare la nota della cena.
 - Riuso di `UpdateMealPlanService`: allergie, piano confermato, spesa e versione sono già lì.
 - Errori: 401 token assente o non valido, 403 membro non registrato o disabilitato, 409 versione, 422 regola (per esempio un'allergia), 404 piano.
 - `GET /api/v1/menu` espone già `plan.id`, `plan.version` e `plan.status`; si aggiunge un campo additivo `editable: true`, così una SPA nuova contro un'API vecchia (o un rollback) resta in sola lettura.
-- UI: modifica per sera, conflitto di versione con invito a ricaricare, errore leggibile, niente auto-refresh.
+- UI (M11.3): modifica per sera, conflitto di versione con invito a ricaricare, errore leggibile, niente auto-refresh.
 
 ## M11.2 — Preferenze (`v0.19.0`)
 
-`PATCH /api/v1/preferences` con `{expected_version, allergies, avoid, notes}`, riusando `UpdatePreferencesService`; stesso modello di errori, audit e concorrenza. Rilascio separato.
+`PATCH /api/v1/preferences` con `{expected_version, allergies, avoid, notes}`, riusando `UpdatePreferencesService` (che acquisisce `expected_version` opzionale: il bot continua come oggi). Stesso modello di errori, audit e concorrenza; anche la creazione del documento controlla la versione. Rilascio separato. `GET /api/v1/menu` espone `preferences_editable: true` solo in questo rilascio.
+
+## M11.3 — UI del backoffice (fase separata)
+
+Le API di M11.1 e M11.2 sono il contratto; la UI arriva dopo, in una fase separata. L'operatore aggiunge le skill di prototipazione quando si arriva qui.
+
+- Prototipo dell'editor del menù (per sera: tipo, piatto, ingredienti, «scambia con…») e del form delle preferenze, con le skill fornite dall'operatore.
+- Implementazione nella SPA: `apiPatch`, `ApiError.detail`, tipi, vista menu, handler, stili, test vitest.
+- I controlli compaiono solo se l'API risponde `editable` / `preferences_editable`; senza i flag la SPA resta in sola lettura.
+- Prova dal browser: scambia, togli, metti, spesa, `409` con due schede, preferenze usate dal bot al giro successivo. La milestone si chiude solo qui.
+- Nessuna nuova versione API: la SPA si pubblica a ogni merge su `main`; `v0.18.0` e `v0.19.0` restano le versioni delle API.
 
 ## Deploy
 
-La SPA si pubblica a ogni merge su main, l'API solo da tag: la UI mostra i controlli solo se `editable` è presente. Sequenza: merge e tag API, poi prova dal browser; un rollback dell'API nasconde gli strumenti.
+La SPA si pubblica a ogni merge su `main`, l'API solo da tag. Sequenza: API M11.1 (`v0.18.0`), API M11.2 (`v0.19.0`), poi M11.3 (SPA, senza tag) e prova dal browser. I controlli compaiono solo se l'API risponde `editable` / `preferences_editable`; un rollback dell'API li nasconde e riporta la SPA in sola lettura. Le API sono additive: la SPA vecchia ignora i flag e resta in sola lettura.
 
 ## Test
 
-- API: 401/403/409/422, preflight CORS con `PATCH`, audit con `Source.WEB`.
-- Contract: modifica di un piano confermato e conflitto di versione.
-- SPA: form, conflitto, errore, controlli nascosti senza `editable`, nessun `innerHTML`.
-- Prova dal browser su un piano confermato e su una preferenza.
+- API (M11.1/M11.2): 401/403/404/409/422, preflight CORS con `PATCH`, audit con `Source.WEB`, `editable`/`preferences_editable`, allowlist delle sole route di scrittura.
+- Contract: modifica di un piano confermato e conflitto di versione (già coperti dalla suite repository).
+- SPA (M11.3): form, conflitto, errore, controlli nascosti senza `editable`, nessun `innerHTML`.
+- Prova dal browser (M11.3) su un piano confermato e su una preferenza.
 
 ## Criteri di accettazione
 
-- Un piano confermato si modifica dal web (scambia, togli, metti) e la spesa si aggiorna; una modifica concorrente dà 409 e non sovrascrive.
-- Le preferenze si modificano dal web e il bot le usa al giro successivo.
+- Un piano confermato si modifica dal web (scambia, togli, metti) e la spesa si aggiorna; una modifica concorrente dà 409 e non sovrascrive. La verifica dal browser è M11.3.
+- Le preferenze si modificano dal web e il bot le usa al giro successivo (M11.3).
 - Nessuna route pubblica di scrittura fuori dal backoffice: `/api/v1` resta in sola lettura per tutto il resto.
 - Audit e versione verificati; nessun segreto nella SPA.
 
@@ -61,6 +74,8 @@ La SPA si pubblica a ogni merge su main, l'API solo da tag: la UI mostra i contr
 - Se consentire la modifica di una **bozza** dal web (oggi no, per coerenza con [[progetto/m8-3-modifica]]).
 - Se aggiungere «rigenera» in un incremento successivo, con stato di avanzamento.
 - Se servire un ruolo admin per le preferenze (scelta attuale: no).
+- Quali skill di prototipazione servono per M11.3: le aggiunge l'operatore quando si arriva alla fase UI.
+- Se tagliare le API subito o aspettare la UI: il criterio «dal web» si verifica in M11.3.
 
 ## Riferimenti
 
