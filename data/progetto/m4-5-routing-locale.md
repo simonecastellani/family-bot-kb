@@ -74,7 +74,7 @@ Prime tre frasi reali (2026-11-21): `chat` 0,99 per un task, `task_write` 0,64 p
 - **M4.5 chiusa il 2026-11-22** con la fase shadow attiva; non blocca [[progetto/m5-dashboard]].
 - Cosa ha lasciato al progetto: client MCP verso l'endpoint Laya, telemetria della previsione, set congelato e export del dataset.
 - Cosa resta aperto e dove: fine-tuning, eval e canary della fase M4.5b, con il dataset da portare a ≥ 1.000 esempi; lo stato operativo del debito è in `{{repo:family-bot}}/AGENTS.md`.
-- La fase M4.5b confluisce in [[progetto/m11-apprendimento-dall-uso]] (M11.3): l'anello fornisce export periodico, qualità del dataset e canary.
+- La fase M4.5b confluisce in [[progetto/m12-apprendimento-dall-uso]] (M11.3): l'anello fornisce export periodico, qualità del dataset e canary.
 
 ## Collegamenti
 

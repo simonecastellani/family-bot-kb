@@ -18,7 +18,7 @@ Il bot deve poter fare una **domanda breve** e capire la risposta al turno dopo,
 - **Finestra e tetti**: 30 minuti, 8 messaggi (domanda + risposta), 1500 caratteri. Configurabili con `AGENT_MEMORY_*`; `AGENT_MEMORY_ENABLED=false` spegne tutto.
 - **Domanda di chiarimento**: una sola, breve, ammessa quando c'è memoria. Se la finestra è vuota resta la regola di riscrivere la richiesta completa; con una proposta già aperta non si fanno domande (la risposta è il tap).
 - **La memoria non è una fonte di dati**: per scadenze, eventi e menù il modello rilegge con i tool. Le note tra parentesi quadre sull'esito di una proposta sono annotazioni del sistema, non parole del bot.
-- **Cartographer non è la memoria della conversazione**: è una KB git, condivisa e non per chat; i testi famigliari finirebbero in commit. La KB resta memoria di ingegneria. I fatti durevoli sono [[progetto/m11-apprendimento-dall-uso]].
+- **Cartographer non è la memoria della conversazione**: è una KB git, condivisa e non per chat; i testi famigliari finirebbero in commit. La KB resta memoria di ingegneria. I fatti durevoli sono [[progetto/m12-apprendimento-dall-uso]].
 - **Nessun nuovo dato esce**: si rimanda al modello testo già inviato in un turno precedente della stessa chat; niente media né contenuto non fidato (`input_text` non li contiene).
 
 ## Implementazione
