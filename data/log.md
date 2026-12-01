@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-01T23:20:26Z
+
+concept_patch: progetto/roadmap
+
 ## 2026-12-01T23:19:47Z
 
 concept_write: progetto/m11-backoffice
