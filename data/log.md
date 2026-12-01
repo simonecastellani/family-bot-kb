@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-01T12:05:25Z
+
+concept_patch: progetto/roadmap
+
 ## 2026-12-01T12:05:15Z
 
 concept_patch: progetto/m10-memoria
