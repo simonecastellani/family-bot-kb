@@ -1,5 +1,15 @@
 # Log
 
+## 2026-12-01T23:20:38Z
+
+concept_batch (6 operation(s)):
+- progetto/m9-osservabilita
+- progetto/m4-5-routing-locale
+- progetto/m8-3-modifica
+- progetto/questioni-aperte
+- architettura/agente
+- progetto/m10-memoria
+
 ## 2026-12-01T23:20:26Z
 
 concept_patch: progetto/roadmap

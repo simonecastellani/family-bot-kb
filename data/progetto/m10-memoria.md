@@ -13,7 +13,7 @@ Il bot deve poter fare una **domanda breve** e capire la risposta al turno dopo,
 
 ## Decisioni
 
-- **La memoria è una proiezione di `agent_runs`**, non una collection nuova: input della famiglia, risposta (`outcome`), stato delle proposte e token sono già lì. Si aggiunge solo la query `list_recent_for_chat` e l'indice `agent_runs(chat_id, created_at desc)` (lo stesso che serve a M11 per `correction_of`).
+- **La memoria è una proiezione di `agent_runs`**, non una collection nuova: input della famiglia, risposta (`outcome`), stato delle proposte e token sono già lì. Si aggiunge solo la query `list_recent_for_chat` e l'indice `agent_runs(chat_id, created_at desc)` (lo stesso che serve a M12 per `correction_of`).
 - **Iniezione nativa**: i turni diventano `ModelRequest`/`ModelResponse` passati a `Agent.run(message_history=...)` di PydanticAI. Il port `AgentEngine` resta neutro: porta `ConversationTurnDTO`, il mapping vive solo nell'adapter.
 - **Finestra e tetti**: 30 minuti, 8 messaggi (domanda + risposta), 1500 caratteri. Configurabili con `AGENT_MEMORY_*`; `AGENT_MEMORY_ENABLED=false` spegne tutto.
 - **Domanda di chiarimento**: una sola, breve, ammessa quando c'è memoria. Se la finestra è vuota resta la regola di riscrivere la richiesta completa; con una proposta già aperta non si fanno domande (la risposta è il tap).

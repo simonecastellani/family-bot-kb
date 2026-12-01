@@ -48,11 +48,11 @@ Decisione: alert log-based e uptime per restare a costo zero anche dopo settembr
 - M9 in **due sotto-milestone**: tracciamento prima, alert/runbook dopo.
 - **Backup rimandato**: Firestore Enterprise supporta backup pianificati e ripristino su un nuovo database (TTL esclusi), ma resta una domanda aperta.
 - **Niente Terraform in M9**: JSON + `gcloud`, documentato.
-- Il backoffice (ex M8.4/M8.5) è **M12.1/M12.2**, dopo l'apprendimento M11; chores è **M13**, in fondo.
+- Il backoffice è **M11.1/M11.2**, prima dell'apprendimento M12; chores è **M13**, in fondo.
 
 ## Fuori
 
-- Backup/restore, Terraform, M10 memoria, M11 apprendimento, M12 backoffice, M13 chores.
+- Backup/restore, Terraform, M11 backoffice, M12 apprendimento, M13 chores.
 
 ## Stato
 
