@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-03T22:33:35Z
+
+concept_patch: progetto/m11-backoffice
+
 ## 2026-12-03T22:24:27Z
 
 concept_patch: sviluppo/skill-di-sviluppo

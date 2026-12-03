@@ -1,7 +1,7 @@
 ---
 provenance: [sources/2026-11-13-primer-md-fonte-di-verita-del-progetto-family-bot]
-status: active
-timestamp: 2026-12-02
+status: in-progress
+timestamp: 2026-12-03
 title: M11 — Backoffice del menù e delle preferenze
 type: Pagina
 ---
@@ -46,6 +46,8 @@ Contratto:
 ## M11.3 — UI del backoffice (fase separata)
 
 Le API di M11.1 e M11.2 sono il contratto; la UI arriva dopo, in una fase separata. L'operatore aggiunge le skill di prototipazione quando si arriva qui.
+
+**Prototipo in corso (2026-12-03).** Domanda: *quale forma deve avere l'editor del menù e delle preferenze?* Tre varianti switchabili con `?variant=A|B|C` su `/prototype/menu.html` in `{{repo:family-bot}}/dashboard`: A riga per sera (editor inline), B banco di lavoro (piano + pannello), C settimana a griglia (board). Dati finti, nessuna scrittura; il verdetto torna qui e la variante scelta si implementa nella SPA.
 
 - Prototipo dell'editor del menù (per sera: tipo, piatto, ingredienti, «scambia con…») e del form delle preferenze, con le skill fornite dall'operatore.
 - Implementazione nella SPA: `apiPatch`, `ApiError.detail`, tipi, vista menu, handler, stili, test vitest.
