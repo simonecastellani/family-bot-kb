@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-03T22:24:27Z
+
+concept_patch: sviluppo/skill-di-sviluppo
+
 ## 2026-12-01T23:50:04Z
 
 concept_patch: progetto/roadmap
