@@ -34,4 +34,4 @@ The two branches produce very different artifacts, so getting this wrong wastes 
 
 ## Provenance
 
-Adapted for this knowledge base from `skills/engineering/prototype` in [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, copyright (c) 2026 Matt Pocock). The upstream procedure, `LOGIC.md` and `UI.md` are kept; the KB-specific changes are listed in "In this KB".
+Adapted for this knowledge base from the `prototype` skill of [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, copyright (c) 2026 Matt Pocock). The upstream procedure, `LOGIC.md` and `UI.md` are kept; the KB-specific changes are listed in "In this KB".
