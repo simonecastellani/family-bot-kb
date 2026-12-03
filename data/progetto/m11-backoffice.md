@@ -49,6 +49,8 @@ Le API di M11.1 e M11.2 sono il contratto; la UI arriva dopo, in una fase separa
 
 **Prototipo in corso (2026-12-03).** Domanda: *quale forma deve avere l'editor del menù e delle preferenze?* Tre varianti switchabili con `?variant=A|B|C` su `/prototype/menu.html` in `{{repo:family-bot}}/dashboard`: A riga per sera (editor inline), B banco di lavoro (piano + pannello), C settimana a griglia (board). Dati finti, nessuna scrittura; il verdetto torna qui e la variante scelta si implementa nella SPA.
 
+Per rivederlo: `cd dashboard && npm run dev`, poi `http://localhost:5173/prototype/menu.html?variant=A` (o `B`, `C`). Le frecce in basso e ←/→ cambiano variante; «Simula 409» mostra lo stato di conflitto.
+
 - Prototipo dell'editor del menù (per sera: tipo, piatto, ingredienti, «scambia con…») e del form delle preferenze, con le skill fornite dall'operatore.
 - Implementazione nella SPA: `apiPatch`, `ApiError.detail`, tipi, vista menu, handler, stili, test vitest.
 - I controlli compaiono solo se l'API risponde `editable` / `preferences_editable`; senza i flag la SPA resta in sola lettura.
