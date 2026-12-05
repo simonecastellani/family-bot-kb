@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-05T13:38:21Z
+
+concept_patch: progetto/m13-apprendimento-dall-uso
+
 ## 2026-12-05T13:37:43Z
 
 concept_move (1 move(s)):
