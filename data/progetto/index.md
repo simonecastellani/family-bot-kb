@@ -26,6 +26,7 @@ title: Progetto
 - [[progetto/m1-task-core]] — M1 — Task core
 - [[progetto/m10-memoria]] — M10 — Memoria della conversazione
 - [[progetto/m11-backoffice]] — M11 — Backoffice del menù e delle preferenze
+- [[progetto/m12-redesign-spa-admin]] — M12 — Redesign della SPA e pannello di amministrazione
 - [[progetto/m13-apprendimento-dall-uso]] — M13 — Apprendimento dall'uso
 - [[progetto/m2-deploy-telegram-agente]] — M2 — Deploy, Telegram e agente
 - [[progetto/m3-promemoria-event-driven]] — M3 — Promemoria event-driven
