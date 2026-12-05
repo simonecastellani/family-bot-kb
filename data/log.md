@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-05T13:40:16Z
+
+concept_patch: progetto/m4-5-routing-locale
+
 ## 2026-12-05T13:40:00Z
 
 concept_patch: progetto/m11-backoffice
