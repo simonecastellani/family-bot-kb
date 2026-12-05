@@ -50,7 +50,7 @@ Il `GET /admin/members` separato evita di far dipendere il pannello dalla route 
 - Qualsiasi membro attivo modifica le preferenze di famiglia da Configurazione; un non-admin riceve 403 sulle route admin e non vede i controlli.
 - Ogni scrittura ha audit `WEB` e `expected_version`; una modifica concorrente dà 409.
 - La navigazione è per sezioni e tutte le configurazioni statiche del DB stanno in Configurazione; niente segreti, env o risorse GCP nella SPA.
-- Test API, test SPA e prova dal browser; `v0.20.0`.
+- Test API, test SPA e prova dal browser; `v0.19.0`.
 
 ## Fuori perimetro
 
