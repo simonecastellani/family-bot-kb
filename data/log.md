@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-05T22:18:44Z
+
+concept_patch: progetto/roadmap
+
 ## 2026-12-05T22:12:35Z
 
 concept_patch: progetto/m12-redesign-spa-admin
