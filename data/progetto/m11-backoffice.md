@@ -39,7 +39,7 @@ Contratto:
 - `GET /api/v1/menu` espone già `plan.id`, `plan.version` e `plan.status`; si aggiunge un campo additivo `editable: true`, così una SPA nuova contro un'API vecchia (o un rollback) resta in sola lettura.
 - UI (M11.3): modifica per sera, conflitto di versione con invito a ricaricare, errore leggibile, niente auto-refresh.
 
-## M11.2 — Preferenze (`v0.19.0`)
+## M11.2 — Preferenze (`v0.18.0`)
 
 `PATCH /api/v1/preferences` con `{expected_version, allergies, avoid, notes}`, riusando `UpdatePreferencesService` (che acquisisce `expected_version` opzionale: il bot continua come oggi). Stesso modello di errori, audit e concorrenza; anche la creazione del documento controlla la versione. Rilascio separato. `GET /api/v1/menu` espone `preferences_editable: true` solo in questo rilascio.
 
@@ -57,11 +57,11 @@ Per rivederlo: `cd dashboard && npm run dev`, poi `http://localhost:5173/prototy
 - Implementazione nella SPA: `apiPatch`, `ApiError.detail`, tipi, vista menu, handler, stili, test vitest.
 - I controlli compaiono solo se l'API risponde `editable` / `preferences_editable`; senza i flag la SPA resta in sola lettura.
 - Prova dal browser: scambia, togli, metti, spesa, `409` con due schede, preferenze usate dal bot al giro successivo. La milestone si chiude solo qui.
-- Nessuna nuova versione API: la SPA si pubblica a ogni merge su `main`; `v0.18.0` e `v0.19.0` restano le versioni delle API.
+- Nessuna nuova versione API: la SPA si pubblica a ogni merge su `main`; `v0.18.0` è la versione delle API (M11.1 e M11.2 insieme).
 
 ## Deploy
 
-La SPA si pubblica a ogni merge su `main`, l'API solo da tag. Sequenza: API M11.1 (`v0.18.0`), API M11.2 (`v0.19.0`), poi M11.3 (SPA, senza tag) e prova dal browser. I controlli compaiono solo se l'API risponde `editable` / `preferences_editable`; un rollback dell'API li nasconde e riporta la SPA in sola lettura. Le API sono additive: la SPA vecchia ignora i flag e resta in sola lettura.
+La SPA si pubblica a ogni merge su `main`, l'API solo da tag. Sequenza: API M11.1/M11.2 in un solo tag (`v0.18.0`), poi M11.3 (SPA, senza tag) e prova dal browser. I controlli compaiono solo se l'API risponde `editable` / `preferences_editable`; un rollback dell'API li nasconde e riporta la SPA in sola lettura. Le API sono additive: la SPA vecchia ignora i flag e resta in sola lettura.
 
 ## Test
 
