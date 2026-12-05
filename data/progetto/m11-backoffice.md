@@ -7,9 +7,9 @@ type: Pagina
 ---
 # M11 — Backoffice del menù e delle preferenze
 
-**Stato: in corso (API).** Registrata il 2026-12-02 scambiandola con l'apprendimento (ora [[progetto/m13-apprendimento-dall-uso]]): la modifica dal web non dipende dall'anello di apprendimento, e M12 parte poi con più dati d'uso. Una milestone alla volta ([[progetto/roadmap]]). M11.1 e M11.2 si preparano come **API**; la UI di modifica è **M11.3**, in una fase separata con le skill di prototipazione fornite dall'operatore.
+**Stato: in corso (API).** Registrata il 2026-12-02 scambiandola con l'apprendimento (ora [[progetto/m13-apprendimento-dall-uso]]): la modifica dal web non dipende dall'anello di apprendimento, e M13 parte poi con più dati d'uso. Una milestone alla volta ([[progetto/roadmap]]). M11.1 e M11.2 sono **API**; la UI di modifica è **M11.3**, approvata e implementata il 2026-12-05.
 
-Le API M11.1/M11.2 sono nel codice dal commit `9decac6` (2026-12-02): route `PATCH`, `swap`, `expected_version`, audit `WEB`, CORS, test e documentazione. La UI resta M11.3.
+Le API M11.1/M11.2 sono nel codice dal commit `9decac6` (2026-12-02): route `PATCH`, `swap`, `expected_version`, audit `WEB`, CORS, test e documentazione. La UI M11.3 è nel commit `09f4be4` (2026-12-05): vista/modifica a lista, trascinamento delle sere, form preferenze, test vitest. Restano prova dal browser e tag API.
 
 ## Obiettivo
 
@@ -51,7 +51,7 @@ Le API di M11.1 e M11.2 sono il contratto; la UI arriva dopo, in una fase separa
 
 Per rivederlo: `cd dashboard && npm run dev`, poi `http://localhost:5173/prototype/menu.html?variant=A` (o `B`, `C`). Le frecce in basso e ←/→ cambiano variante; «Simula 409» mostra lo stato di conflitto.
 
-**Verdetto (2026-12-04):** nessuna delle tre convince, tutte troppo complicate. La direzione è una sola modalità **vista → modifica → un solo Salva** sulla lista esistente, senza board, pannello laterale o salvataggio per riga. Prototipo: `/prototype/menu-simple.html` (vista), `?mode=edit` (modifica), `?mode=edit&conflict=1` (conflitto al salvataggio). Il verdetto su questa forma resta da dare. Lo scambio delle sere è un **trascinamento della maniglia** di una riga su un'altra (pointer events, quindi anche touch); da tastiera la maniglia si sposta con ↑/↓.
+**Verdetto (2026-12-04):** nessuna delle tre convince, tutte troppo complicate. La direzione è una sola modalità **vista → modifica → un solo Salva** sulla lista esistente, senza board, pannello laterale o salvataggio per riga. Prototipo: `/prototype/menu-simple.html` (vista), `?mode=edit` (modifica), `?mode=edit&conflict=1` (conflitto al salvataggio). **Verdetto (2026-12-05): approvata e implementata.** Il prototipo vincitore è sul branch locale `prototype/m11.3-menu`; la produzione sta in `main` con il commit `09f4be4`. Restano la prova dal browser e i tag. Lo scambio delle sere è un **trascinamento della maniglia** di una riga su un'altra (pointer events, quindi anche touch); da tastiera la maniglia si sposta con ↑/↓.
 
 - Prototipo dell'editor del menù (per sera: tipo, piatto, ingredienti, «scambia con…») e del form delle preferenze, con le skill fornite dall'operatore.
 - Implementazione nella SPA: `apiPatch`, `ApiError.detail`, tipi, vista menu, handler, stili, test vitest.
