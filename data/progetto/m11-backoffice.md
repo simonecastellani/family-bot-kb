@@ -7,7 +7,7 @@ type: Pagina
 ---
 # M11 — Backoffice del menù e delle preferenze
 
-**Stato: in corso (API).** Registrata il 2026-12-02 scambiandola con l'apprendimento (ora [[progetto/m12-apprendimento-dall-uso]]): la modifica dal web non dipende dall'anello di apprendimento, e M12 parte poi con più dati d'uso. Una milestone alla volta ([[progetto/roadmap]]). M11.1 e M11.2 si preparano come **API**; la UI di modifica è **M11.3**, in una fase separata con le skill di prototipazione fornite dall'operatore.
+**Stato: in corso (API).** Registrata il 2026-12-02 scambiandola con l'apprendimento (ora [[progetto/m13-apprendimento-dall-uso]]): la modifica dal web non dipende dall'anello di apprendimento, e M12 parte poi con più dati d'uso. Una milestone alla volta ([[progetto/roadmap]]). M11.1 e M11.2 si preparano come **API**; la UI di modifica è **M11.3**, in una fase separata con le skill di prototipazione fornite dall'operatore.
 
 Le API M11.1/M11.2 sono nel codice dal commit `9decac6` (2026-12-02): route `PATCH`, `swap`, `expected_version`, audit `WEB`, CORS, test e documentazione. La UI resta M11.3.
 
@@ -87,5 +87,5 @@ La SPA si pubblica a ogni merge su `main`, l'API solo da tag. Sequenza: API M11.
 
 ## Riferimenti
 
-- [[progetto/roadmap]], [[progetto/m12-apprendimento-dall-uso]], [[architettura/agente]], [[infrastruttura/identita-e-runtime]]
+- [[progetto/roadmap]], [[progetto/m13-apprendimento-dall-uso]], [[architettura/agente]], [[infrastruttura/identita-e-runtime]]
 - `{{repo:family-bot}}/docs/dashboard.md` per contratto e flusso, `{{repo:family-bot}}/primer.md` §10 per la sicurezza.

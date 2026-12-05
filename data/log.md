@@ -1,5 +1,12 @@
 # Log
 
+## 2026-12-05T13:37:43Z
+
+concept_move (1 move(s)):
+- progetto/m12-apprendimento-dall-uso → progetto/m13-apprendimento-dall-uso
+rewrite_links: 5 concept(s), 7 replacement(s)
+rewrite_links: index(es) progetto/index.md
+
 ## 2026-12-04T16:28:36Z
 
 concept_patch: progetto/m11-backoffice
