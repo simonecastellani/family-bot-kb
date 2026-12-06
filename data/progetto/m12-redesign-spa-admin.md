@@ -7,7 +7,7 @@ provenance: [sources/2026-11-13-primer-md-fonte-di-verita-del-progetto-family-bo
 ---
 # M12 — Redesign della SPA e pannello di amministrazione
 
-**Stato: in corso.** L'**API** dei membri (M12.1), la **SPA** a sezioni (M12.3), la **sezione Spesa** derivata (M12.4a) e la **Spesa con aggiunte e spunte** (M12.4b) sono nel codice; restano il **bot** (M12.4c), la prova dal browser e il tag `v0.19.0`. Registrata il 2026-12-05 dopo M11.3. L'apprendimento scala a **M13**, i chores a **M14** ([[progetto/roadmap]]).
+**Stato: in corso.** **M12.1** (API membri), **M12.3** (SPA a sezioni) e **M12.4a/b/c** (Spesa: vista, dati, bot) sono nel codice; restano la **prova dal browser** e il tag `v0.19.0`. Registrata il 2026-12-05 dopo M11.3. L'apprendimento scala a **M13**, i chores a **M14** ([[progetto/roadmap]]).
 
 ## Obiettivo
 
@@ -72,7 +72,7 @@ Fette:
 
 - **M12.4a** (fatto, `2fab0b0`): sezione in **sola lettura** derivata da `/menu`; settimana, piatto che richiede l'ingrediente, scheda «Spesa del menù» nel Menù, nessuna nuova API.
 - **M12.4b** (fatto, `79d747f`/`24b5eab`): `shopping_items` (nome, chiave normalizzata, sorgente manual/telegram, soft delete) e `shopping_checks` (scope settimana o `home`, idempotenti). API `GET /shopping?week=`, `POST /shopping` (dedupe), `POST /shopping/checks`, `DELETE /shopping/{id}`; merge nel servizio, prime righe con il piatto, audit, contract test. La SPA aggiunge, spunta, toglie e copia la lista; se `/shopping` manca torna alla proiezione del menù.
-- **M12.4c**: bot: «aggiungi alla spesa» con conferma, «cosa manca?» con tetto, «ho comprato…» con disambiguazione; aggiorna la regola «il menù è l'unico elenco lungo».
+- **M12.4c** (fatto, `1350cd2`): bot `list_shopping_list` (lista unita, senza comprati, tetto 20), `add_shopping_item` (proposta con conferma, `Source.TELEGRAM`), `check_shopping_item` (spunta/despunta, risolve il nome, niente invenzioni). Esecuzione con `ShoppingActionExecutors`; la regola dell'elenco lungo ora include la spesa. Test sul motore e sugli executor.
 
 ## Criteri di accettazione
 
@@ -88,7 +88,7 @@ Fette:
 - Se un membro possa modificare le proprie notifiche, oltre all'admin: oggi è admin-only.
 - Se aggiungere un invito/onboarding per il nuovo membro o lasciare l'accesso con Google + Telegram id inserito dall'admin.
 - Se ridurre il `MemberDTO` pubblico (oggi espone Telegram id e notification_prefs) o lasciarlo com'è per non rompere la SPA vecchia.
-- Spesa di casa: aggiunte e spunte (M12.4b) e flusso Telegram (M12.4c) sono ancora da fare; la struttura delle sezioni è decisa (A + Spesa).
+- Spesa: resta la prova dal browser (dashboard e bot) e il giro dal telefono; la struttura delle sezioni è decisa (A + Spesa).
 
 ## Riferimenti
 
