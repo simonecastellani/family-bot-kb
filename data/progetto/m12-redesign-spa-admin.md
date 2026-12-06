@@ -47,6 +47,16 @@ Il `GET /admin/members` separato evita di far dipendere il pannello dalla route 
 - `app/services/commands/send_reminder.py`: ricontrollo del membro prima dell'invio.
 - SPA: `sections.ts` (hash e visibilità per ruolo), `settings.ts` (preferenze e membri), `menu.ts` senza preferenze, `views.ts` a sezioni, `main.ts` con cache per sezione e degradazione se `/admin/members` risponde 404/405. Test vitest aggiornati.
 
+## Prototipo (M12.2)
+
+Ramo **`prototype/m12-nav`** (commit `28a53fb`), fuori da `main`: `dashboard/prototype.html` più `src/prototype.ts`, con dati finti e le stesse forme delle API, nessuna chiamata di rete. Tre varianti della dashboard, commutabili da `?variant=A|B|C` e `?role=admin|member`:
+
+- **A**: barra in alto, la SPA attuale;
+- **B**: rail laterale, Configurazione a schede (Preferenze / Membri);
+- **C**: board a colonne con la Configurazione in un pannello.
+
+La barra in basso esiste solo nella pagina di prototipo. Si apre con `cd dashboard && npm run dev` e `http://localhost:5173/prototype.html?variant=A` (in questa macchina il server è su `http://127.0.0.1:5180/prototype.html?variant=A`). Domanda del prototipo: quale struttura regge meglio su telefono e desktop, e dove deve stare la Configurazione? Il verdetto va qui; le varianti perdenti restano sul ramo.
+
 ## Criteri di accettazione
 
 - Un admin modifica ruolo, Telegram id, timezone, stato e notifiche di un membro da un'unica area; l'ultimo admin attivo non può essere rimosso.
@@ -61,7 +71,7 @@ Il `GET /admin/members` separato evita di far dipendere il pannello dalla route 
 - Se un membro possa modificare le proprie notifiche, oltre all'admin: oggi è admin-only.
 - Se aggiungere un invito/onboarding per il nuovo membro o lasciare l'accesso con Google + Telegram id inserito dall'admin.
 - Se ridurre il `MemberDTO` pubblico (oggi espone Telegram id e notification_prefs) o lasciarlo com'è per non rompere la SPA vecchia.
-- Etichette e ordine delle sezioni: la prima versione è quella decisa in pianificazione; la prova dal browser può chiederne una revisione.
+- Etichette, ordine e struttura delle sezioni: il prototipo su `prototype/m12-nav` (A/B/C) deve dare il verdetto; fino ad allora la prima versione resta quella decisa in pianificazione.
 
 ## Riferimenti
 
