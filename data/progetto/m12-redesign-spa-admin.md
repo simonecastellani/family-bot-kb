@@ -1,47 +1,51 @@
 ---
-provenance: [sources/2026-11-13-primer-md-fonte-di-verita-del-progetto-family-bot]
-status: active
-timestamp: 2026-12-05
+status: in-progress
+timestamp: 2026-12-06
 title: M12 — Redesign della SPA e pannello di amministrazione
 type: Pagina
+provenance: [sources/2026-11-13-primer-md-fonte-di-verita-del-progetto-family-bot]
 ---
 # M12 — Redesign della SPA e pannello di amministrazione
 
-**Stato: registrata, non avviata.** Va dopo M11.3 (2026-12-05). L'apprendimento scala a **M13**, i chores a **M14** ([[progetto/roadmap]]). Nasce dalla domanda aperta del primer §14 sulla riorganizzazione della dashboard.
+**Stato: in corso.** L'**API** dei membri (M12.1) e la **SPA** a sezioni con Configurazione (M12.3) sono nel codice; restano la **prova dal browser** e il tag `v0.19.0`. Registrata il 2026-12-05 dopo M11.3. L'apprendimento scala a **M13**, i chores a **M14** ([[progetto/roadmap]]).
 
 ## Obiettivo
 
-Ridisegnare la SPA con una **navigazione per sezioni** e un'unica area **Configurazione** per le configurazioni statiche che oggi sono sparse o gestite solo da CLI. Il pannello non è un posto per tutto: dentro ci stanno solo i dati che vivono nel DB, con le regole di autorizzazione già esistenti.
+Ridisegnare la SPA con una **navigazione per sezioni** e un'unica area **Configurazione** per le configurazioni statiche che prima erano sparse o gestite solo da CLI. Il pannello non è un posto per tutto: dentro ci stanno solo i dati che vivono nel DB, con le regole di autorizzazione già esistenti.
 
 ## Decisioni
 
-- **Navigazione a sezioni** (da prototipare): indicativamente Panoramica, Scadenze/Calendario, Menù, Configurazione; le etichette e l'ordine si decidono nel prototipo.
+- **Navigazione a sezioni**: Panoramica, Scadenze, Menù, Configurazione, Attività (solo admin). Scelta dal frammento dell'URL (`#/...`), niente router: un `hashchange` cambia sezione e carica solo i dati che servono.
 - **Configurazione**:
   - **Preferenze di famiglia**: visibili e modificabili da tutti i membri attivi, come M11.2; API `PATCH /api/v1/preferences` già esistente. Si spostano dalla vista menu a Configurazione.
-  - **Membri**: solo `admin`. Campi modificabili: ruolo (`admin`/`member`), Telegram user id, timezone, stato (`active`/`disabled`), preferenze di notifica (`reminders`, `daily_digest`). Aggiunta di un membro con email e, se serve, Telegram id e ruolo. Disabilitazione invece di cancellazione. L'email è l'identità: non si modifica; per cambiarla si aggiunge un membro e si disabilita il vecchio.
-  - **Notifiche**: le preferenze per membro, nella stessa scheda Membri, solo admin.
-  - **Log agente** e **reminder log**: restano admin-only; la collocazione definitiva la decide il prototipo di navigazione.
-- **Scritture**:
-  - `POST /api/v1/admin/members` (aggiunta), `PATCH /api/v1/admin/members/{id}` (modifica), `PATCH /api/v1/preferences` (tutti i membri attivi).
-  - `PATCH` con `expected_version`; audit `Source.WEB`; `409` su versione; `403` per i non-admin sulle route admin; CORS esteso a `POST`.
-  - L'ultimo admin attivo non si può disabilitare o declassare: guardia server-side.
-  - Email/Telegram duplicati → conflitto leggibile; timezone non valida → 422.
-- **Solo DB**: niente nuova collezione `settings`. Env, segreti, project ID, calendario condiviso, orari Cloud Scheduler/Cloud Tasks restano configurazione di deploy: fuori dalla SPA.
+  - **Membri**: solo `admin`. Campi modificabili: ruolo, Telegram user id, timezone, stato, preferenze di notifica (`reminders`, `daily_digest`). Aggiunta con email e, se serve, Telegram id e ruolo. Disabilitazione invece di cancellazione. L'email è l'identità: non si modifica.
+  - **Notifiche**: i due toggle stanno nella scheda Membri, solo admin. Un membro non modifica le proprie notifiche in M12.
+- **Log**: il **log agente** vive nella sezione **Attività**, solo admin; i **promemoria inviati** restano nella sezione **Scadenze**, visibili a tutti.
+- **Scritture**: `POST /api/v1/admin/members` (aggiunta), `PATCH /api/v1/admin/members/{id}` (modifica), `PATCH /api/v1/preferences` (tutti i membri attivi). `expected_version`, audit `Source.WEB`, `409` su versione, `403` per i non-admin, CORS esteso a `POST`.
+- **Ultimo admin attivo**: non si può disabilitare o declassare; guardia server-side (422) e blocco nella UI. Niente transazione: il caso di due declassamenti simultanei è remoto e resta documentato.
+- **Notifiche efficaci**: il worker rilegge il membro e salta se disabilitato, con `reminders` spento o con chat cambiata. Un toggle vale anche per i promemoria già accodati.
+- **Solo DB**: niente nuova collezione `settings`. Env, segreti, project ID, calendario condiviso, orari Scheduler e Cloud Tasks restano configurazione di deploy.
 - **Nessun segreto** in `VITE_*`; auth con ID token Firebase; autorizzazione server-side.
-- **Design**: prima un prototipo di navigazione e pannello con `prototype` + `impeccable`, poi implementazione e prova dal browser.
 
-## Contratto API (proposta)
+## Contratto API (implementato in M12.1)
 
 | Metodo | Path | Accesso | Corpo | Risposta |
 |---|---|---|---|---|
-| GET | `/api/v1/me` | membro attivo | — | `MemberDTO` con `role` |
 | GET | `/api/v1/members` | membro attivo | — | `list[MemberDTO]` (per i nomi) |
 | GET | `/api/v1/admin/members` | admin | — | `list[MemberDTO]` completo per il pannello |
-| POST | `/api/v1/admin/members` | admin | email, telegram id?, role?, timezone?, notification_prefs? | `MemberDTO` |
+| POST | `/api/v1/admin/members` | admin | email, telegram id?, role?, timezone?, reminders?, daily_digest? | `MemberDTO` (201) |
 | PATCH | `/api/v1/admin/members/{id}` | admin | `expected_version` + campi | `MemberDTO` |
 | PATCH | `/api/v1/preferences` | membro attivo | `expected_version`, allergies, avoid, notes | `FamilyPreferencesDTO` |
 
-Il `GET /admin/members` separato evita di far dipendere il pannello dalla route di lettura condivisa; la route pubblica `/members` resta per i nomi delle scadenze.
+Il `GET /admin/members` separato evita di far dipendere il pannello dalla route di lettura condivisa; la route pubblica `/members` resta per i nomi delle scadenze. Il `PATCH` accetta solo i campi presenti: `telegram_user_id: null` scollega, un `null` sugli altri campi è 422; l'email non è nel body.
+
+## Implementazione
+
+- `app/services/commands/create_member.py`, `update_member.py`: creazione e modifica con audit `member.created`/`member.updated`; guardia dell'ultimo admin; concurrency ottimistica.
+- `app/interfaces/api/routes/dashboard.py`: le tre route admin; `app/interfaces/api/errors.py`: `Duplicate` → 409 leggibile, `MemberRuleError` → 422; CORS `POST`.
+- `app/repositories/mongo/members.py` e `memory/members.py`: email e Telegram unici, `Duplicate` al posto del `DuplicateKeyError` grezzo; contract test aggiornati.
+- `app/services/commands/send_reminder.py`: ricontrollo del membro prima dell'invio.
+- SPA: `sections.ts` (hash e visibilità per ruolo), `settings.ts` (preferenze e membri), `menu.ts` senza preferenze, `views.ts` a sezioni, `main.ts` con cache per sezione e degradazione se `/admin/members` risponde 404/405. Test vitest aggiornati.
 
 ## Criteri di accettazione
 
@@ -52,19 +56,12 @@ Il `GET /admin/members` separato evita di far dipendere il pannello dalla route 
 - La navigazione è per sezioni e tutte le configurazioni statiche del DB stanno in Configurazione; niente segreti, env o risorse GCP nella SPA.
 - Test API, test SPA e prova dal browser; `v0.19.0`.
 
-## Fuori perimetro
-
-- Modifica di task/eventi (restano in chat), «rigenera» del menù, editing libero della SPA.
-- Env, segreti, project ID, calendario condiviso, orari Scheduler/Cloud Tasks.
-- Multi-famiglia/multi-tenant, Telegram Mini App, inviti via email, cancellazione definitiva dei membri.
-- Apprendimento dall'uso (M13) e chores (M14).
-
 ## Aperti
 
-- Etichette e ordine delle sezioni della nuova navigazione: si decidono col prototipo.
-- Se un membro possa modificare le proprie notifiche, oltre all'admin: oggi la scelta è admin-only.
+- Se un membro possa modificare le proprie notifiche, oltre all'admin: oggi è admin-only.
 - Se aggiungere un invito/onboarding per il nuovo membro o lasciare l'accesso con Google + Telegram id inserito dall'admin.
 - Se ridurre il `MemberDTO` pubblico (oggi espone Telegram id e notification_prefs) o lasciarlo com'è per non rompere la SPA vecchia.
+- Etichette e ordine delle sezioni: la prima versione è quella decisa in pianificazione; la prova dal browser può chiederne una revisione.
 
 ## Riferimenti
 
