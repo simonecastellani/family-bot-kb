@@ -1,13 +1,13 @@
 ---
-status: in-progress
-timestamp: 2026-12-06
+status: done
+timestamp: 2026-12-07
 title: M12 — Redesign della SPA e pannello di amministrazione
 type: Pagina
 provenance: [sources/2026-11-13-primer-md-fonte-di-verita-del-progetto-family-bot]
 ---
 # M12 — Redesign della SPA e pannello di amministrazione
 
-**Stato: in corso.** **M12.1** (API membri), **M12.3** (SPA a sezioni) e **M12.4a/b/c** (Spesa: vista, dati, bot) sono nel codice; restano la **prova dal browser** e il tag `v0.19.0`. Registrata il 2026-12-05 dopo M11.3. L'apprendimento scala a **M13**, i chores a **M14** ([[progetto/roadmap]]).
+**Stato: chiusa** (`done`, 2026-12-07, `v0.19.0`, revisione API `family-bot-api-00062-jun`). **M12.1** (API membri), **M12.3** (SPA a sezioni) e **M12.4a/b/c** (Spesa: vista, dati, bot) sono in produzione; prova dal browser e dal telefono riuscite, SPA su Firebase Hosting. Registrata il 2026-12-05 dopo M11.3. L'apprendimento scala a **M13**, i chores a **M14** ([[progetto/roadmap]]).
 
 ## Obiettivo
 
