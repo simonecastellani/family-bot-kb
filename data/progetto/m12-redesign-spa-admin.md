@@ -7,7 +7,7 @@ provenance: [sources/2026-11-13-primer-md-fonte-di-verita-del-progetto-family-bo
 ---
 # M12 — Redesign della SPA e pannello di amministrazione
 
-**Stato: in corso.** L'**API** dei membri (M12.1) e la **SPA** a sezioni con Configurazione (M12.3) sono nel codice; restano la **prova dal browser** e il tag `v0.19.0`. Registrata il 2026-12-05 dopo M11.3. L'apprendimento scala a **M13**, i chores a **M14** ([[progetto/roadmap]]).
+**Stato: in corso.** L'**API** dei membri (M12.1), la **SPA** a sezioni (M12.3) e la **sezione Spesa** derivata (M12.4a) sono nel codice; restano la **Spesa con aggiunte e spunte** (M12.4b), il **bot** (M12.4c), la prova dal browser e il tag `v0.19.0`. Registrata il 2026-12-05 dopo M11.3. L'apprendimento scala a **M13**, i chores a **M14** ([[progetto/roadmap]]).
 
 ## Obiettivo
 
@@ -55,7 +55,24 @@ Ramo **`prototype/m12-nav`** (commit `28a53fb`), fuori da `main`: `dashboard/pro
 - **B**: rail laterale, Configurazione a schede (Preferenze / Membri);
 - **C**: board a colonne con la Configurazione in un pannello.
 
-La barra in basso esiste solo nella pagina di prototipo. Si apre con `cd dashboard && npm run dev` e `http://localhost:5173/prototype.html?variant=A` (in questa macchina il server è su `http://127.0.0.1:5180/prototype.html?variant=A`). Domanda del prototipo: quale struttura regge meglio su telefono e desktop, e dove deve stare la Configurazione? Il verdetto va qui; le varianti perdenti restano sul ramo.
+La barra in basso esiste solo nella pagina di prototipo. Si apre con `cd dashboard && npm run dev` e `http://localhost:5173/prototype.html?variant=A` (in questa macchina il server è su `http://127.0.0.1:5180/prototype.html?variant=A`). Domanda del prototipo: quale struttura regge meglio su telefono e desktop, e dove deve stare la Configurazione?
+
+**Verdetto:** vince **A** (barra in alto); B (rail) e C (board) restano sul ramo e non entrano in `main`. La **Spesa** diventa una sezione top-level, non una scheda del Menù.
+
+## M12.4 — Spesa
+
+Nuova sezione **Spesa** in alto, dopo Menù, per tutti i membri attivi. La spesa ha **due sorgenti**:
+
+- **dal menù**: resta una **proiezione** degli ingredienti del piano **confermato**; nessuna copia, nessuna riconciliazione. Una bozza non popola la lista.
+- **di casa**: aggiunte esplicite (`shopping_items`: nome, chiave normalizzata, `source: manual|telegram`, autore, soft delete) e **spunte** (`shopping_checks` per settimana e chiave, idempotenti). Mai scritte dal modello.
+
+La vista è il merge delle due, dedupe per chiave; se una cosa è sia nel menù sia aggiunta, una sola riga. API previste: `GET /api/v1/shopping?week=`, `POST /api/v1/shopping` (aggiunta, dedupe), `POST /api/v1/shopping/checks` (spunta/despunta), `DELETE /api/v1/shopping/{id}`. Audit `WEB`/`TELEGRAM`, `409`/`422`.
+
+Fette:
+
+- **M12.4a** (fatto, `2fab0b0`): sezione in **sola lettura** derivata da `/menu`; settimana, piatto che richiede l'ingrediente, scheda «Spesa del menù» nel Menù, nessuna nuova API.
+- **M12.4b**: `shopping_items` + `shopping_checks`, API, aggiunta/spunta/copia lista, test.
+- **M12.4c**: bot: «aggiungi alla spesa» con conferma, «cosa manca?» con tetto, «ho comprato…» con disambiguazione; aggiorna la regola «il menù è l'unico elenco lungo».
 
 ## Criteri di accettazione
 
@@ -71,7 +88,7 @@ La barra in basso esiste solo nella pagina di prototipo. Si apre con `cd dashboa
 - Se un membro possa modificare le proprie notifiche, oltre all'admin: oggi è admin-only.
 - Se aggiungere un invito/onboarding per il nuovo membro o lasciare l'accesso con Google + Telegram id inserito dall'admin.
 - Se ridurre il `MemberDTO` pubblico (oggi espone Telegram id e notification_prefs) o lasciarlo com'è per non rompere la SPA vecchia.
-- Etichette, ordine e struttura delle sezioni: il prototipo su `prototype/m12-nav` (A/B/C) deve dare il verdetto; fino ad allora la prima versione resta quella decisa in pianificazione.
+- Spesa di casa: aggiunte e spunte (M12.4b) e flusso Telegram (M12.4c) sono ancora da fare; la struttura delle sezioni è decisa (A + Spesa).
 
 ## Riferimenti
 
