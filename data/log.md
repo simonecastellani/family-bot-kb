@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07T22:00:54Z
+
+\## 2026-12-07 — M13.1 (misura) implementata Sessione di pianificazione + implementazione della prima parte di M13. Decisioni: tre minor (M13.1 v0.20.0, M13.2 v0.21.0, M13.3 v0.22.0), M14 a v0.23.0; approvazione dei fatti via bottoni Telegram; PII golden con dati fittizi; provider LLM resta dopo M14. Codice: etichette derivate (accepted/rejected/ignored/failed/corrected/answered/unlabeled) con `resolution_reason`, `result_ref` sugli executor, `correction_of`/`superseded_by` entro 30 minuti, `prompt_version` sulle run, `learning_reports` + report domenicale nel job delle 04:00 con riga agli admin, set golden 40+10 e `app/cli/agent_eval.py`, etichetta nel log agente della SPA. `docs/learning-loop.md` è la procedura; la baseline va compilata alla prima esecuzione. Resta: tag `v0.20.0`, canary e prova di una settimana, baseline in `docs/learning-loop.md`; M13.2 e M13.3.
+
 ## 2026-12-07T22:00:40Z
 
 concept_batch (3 operation(s)):
