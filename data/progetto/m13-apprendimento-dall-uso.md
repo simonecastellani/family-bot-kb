@@ -2,14 +2,14 @@
 title: "M13 — Apprendimento dall'uso"
 type: Pagina
 provenance: [sources/2026-11-13-primer-md-fonte-di-verita-del-progetto-family-bot]
-status: active
+status: in-progress
 timestamp: 2026-12-05
 ---
 # M13 — Apprendimento dall'uso
 
 Milestone registrata il 2026-11-28, **dopo M9, M10, M11 e M12 (redesign della SPA e pannello admin)**: quando ci sono monitoraggio, memoria breve e configurazione centralizzata, l'anello di apprendimento può appoggiarsi a loro. Non si apre prima: una milestone alla volta ([[progetto/roadmap]]). Chores e carico restano **M14**.
 
-**Stato: registrata, non avviata.** La prima attività è la progettazione dei quattro punti aperti in fondo, non l'implementazione.
+**Stato: in corso.** M13.1 (misura) è implementata in `v0.20.0`: etichette derivate su `agent_runs`, correzioni collegate, set golden (40 + 10 held-out) con `agent_eval`, report settimanale in `learning_reports` e etichetta nel log agente. Restano M13.2 (fatti) e M13.3 (anello e router).
 
 ## Obiettivo
 
@@ -29,7 +29,7 @@ La memoria di M10 vive nel turno; i fatti appresi di M13 vivono in Firestore con
 
 ## Incrementi
 
-### M13.1 — Misura (nessun cambiamento visibile)
+### M13.1 — Misura (nessun cambiamento visibile) — `v0.20.0`, implementata
 
 - Etichetta derivata su `agent_runs`: `accepted` / `rejected` / `ignored` / `failed` / `corrected` / `unlabeled`, calcolata quando l'azione si risolve e, per le scadute, dal job notturno che già chiama `expire_actions`.
 - `correction_of`: all'avvio di un turno si cerca l'ultimo run della chat (indice `agent_runs(chat_id, created_at desc)`) e lo si collega se è finito da meno di 30 minuti con rifiuto, scadenza, fallimento o entità poi modificata.
@@ -42,7 +42,7 @@ La memoria di M10 vive nel turno; i fatti appresi di M13 vivono in Firestore con
 
 **Rischio**: 50 casi sono pochi e invecchiano. Mitigazione: 40 di valutazione + 10 di held-out, refresh trimestrale dal report, set versionato.
 
-### M13.2 — Fatti appresi
+### M13.2 — Fatti appresi — `v0.21.0`
 
 - Collection `learned_facts` (nome provvisorio, si fissa qui): `_id`, `scope` (`member`/`family`), `key`, `value`, `text`, `provenance` (run id + data), `support_count`, `status` (`proposed`/`active`/`retired`), `last_confirmed_at`, `version`. **Non** è `family_preferences`, che è il cibo di M8.2.
 - Estrazione **solo da scritture confermate**, mai da link/foto/testo non fidato: una serie con `rrule` confermata è un fatto; lo stesso orario ripetuto su più eventi confermati è un candidato con `support_count`.
@@ -52,7 +52,7 @@ La memoria di M10 vive nel turno; i fatti appresi di M13 vivono in Firestore con
 
 **Criteri**: precisione ≥90% su 30 proposte verificate a mano; **0** fatti originati da contenuto non fidato; approvazione possibile solo all'admin; dopo 2 settimane, correzioni su richieste ricorrenti e token per turno in calo rispetto alla baseline M13.1.
 
-### M13.3 — Candidati e promozione
+### M13.3 — Candidati e promozione — `v0.22.0`
 
 - Procedura `docs/learning-loop.md` + runbook: dal report ai candidati (prompt, esempi few-shot, test mancante), in una **PR** con il diff e il numero dell'eval prima/dopo. La generazione dei candidati è un lavoro d'agente guidato dall'operatore; il merge resta umano.
 - Banca esempi few-shot versionata, scelta per workflow, con test di non contaminazione rispetto al golden.

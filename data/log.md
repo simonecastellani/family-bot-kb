@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-07T21:59:35Z
+
+concept_batch (1 operation(s)):
+- progetto/m13-apprendimento-dall-uso
+
 ## 2026-12-06T23:28:47Z
 
 concept_patch: progetto/m12-redesign-spa-admin
