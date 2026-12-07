@@ -1,5 +1,12 @@
 # Log
 
+## 2026-12-07T22:00:40Z
+
+concept_batch (3 operation(s)):
+- progetto/roadmap
+- architettura/agente
+- architettura/modello-dati
+
 ## 2026-12-07T21:59:52Z
 
 concept_patch: progetto/m13-apprendimento-dall-uso

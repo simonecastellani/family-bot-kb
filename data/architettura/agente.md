@@ -26,7 +26,13 @@ L'agente è il livello conversazionale che traduce i messaggi dei membri in oper
 
 Ogni run dell'agente è registrata in `agent_runs` **dal primo giorno**: la registrazione non è un'aggiunta successiva, fa parte del funzionamento normale.
 
-Da M12 la registrazione alimenta anche il ciclo di apprendimento (esito derivato, correzione, fatti appresi), con il gate del set golden: [[progetto/m13-apprendimento-dall-uso]].
+Da M13.1 la registrazione alimenta anche il ciclo di apprendimento: [[progetto/m13-apprendimento-dall-uso]].
+
+- **Etichetta derivata** (`agent_runs.label`): `accepted`, `rejected`, `ignored`, `failed`, `corrected`, `answered`, `unlabeled`, calcolata dalle azioni (`derive_label`) e mai dal modello. `answered` copre i turni senza proposte; l'alternativa non scelta non conta come rifiuto (`resolution_reason`).
+- **Correzioni**: `correction_of` verso un turno precedente `rejected`/`ignored`/`failed` entro 30 minuti; `superseded_by` quando una conferma tocca l'entità scritta da un turno precedente (`result_ref`, solo scritture del bot).
+- **`prompt_version`**: hash corto delle istruzioni statiche, scritto su ogni run; è la chiave del report settimanale e del gate.
+- **Gate**: il set golden (40 + 10 held-out) si esegue con `python -m app.cli.agent_eval`; mediana su 3 giri, token e accuratezza per workflow. Procedura e baseline in `docs/learning-loop.md`.
+- **Report**: la domenica, dentro il job delle 04:00, `learning_reports` + una riga Telegram agli admin, solo numeri.
 
 
 ## Meccanismo della conferma (M2)

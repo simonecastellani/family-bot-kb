@@ -39,7 +39,8 @@ Dal primer §6, "Collection":
 | `nursery_menus` | menù del nido per settimana (`_id` = lunedì ISO), giorni uniti dagli estratti dei documenti | una settimana, uno o più screenshot (M8.1) |
 | `meal_plans` | settimana (`_id` = lunedì), stato `draft`/`confirmed`, **cene incorporate** (`kind` `cook|leftovers|out`, piatto, ingredienti), spesa derivata, snapshot di nido e preferenze | M8.2 |
 | `family_preferences` | un documento `_id = "family"`: allergie (vincolo duro), da evitare, note | M8.2; il backoffice è M8.4 |
-| `agent_runs` | input, tipo, modello, token, esito, **step incorporati** (con cap) | visibile solo ad admin |
+| `agent_runs` | input, tipo, modello, token, esito, **step incorporati** (con cap), `memory_messages`, **`label`** derivata, `correction_of`/`superseded_by`, `prompt_version` | visibile solo ad admin (M13.1) |
+| `learning_reports` | report settimanale aggregato (`_id` = settimana ISO): etichette, esiti delle azioni, token per membro, errori, `route`, `prompt_version` | M13.1; solo numeri, nessun contenuto della famiglia; nessun indice, si legge per `_id` |
 | `audit_events` | actor, source, azione, entità, diff | |
 
 L'use case 4 (chores e carico) non viene modellato in questa fase.
