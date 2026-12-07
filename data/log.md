@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07T21:59:52Z
+
+concept_patch: progetto/m13-apprendimento-dall-uso
+
 ## 2026-12-07T21:59:35Z
 
 concept_batch (1 operation(s)):

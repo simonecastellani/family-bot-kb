@@ -60,12 +60,25 @@ La memoria di M10 vive nel turno; i fatti appresi di M13 vivono in Firestore con
 
 **Criteri**: almeno 3 modifiche passate dal gate e rilasciate; nessuna regressione sul golden per 3 rilasci consecutivi; il gate del router o misurato o dichiarato esplicitamente rinviato.
 
-## Decisioni da prendere prima di M13.1
+## Decisioni prese (2026-12-07)
 
-1. **PII nel golden set**: la proposta è riscrivere i casi (nomi e date fittizi) e tenere i run grezzi in Firestore; i contenuti reali non vanno in git.
-2. **Canale di approvazione dei fatti appresi**: Telegram con bottoni (coerente con il §9 e con il divieto di scrittura web). L'alternativa — route admin di scrittura — cambia il §10.
-3. **Scope**: un campo con `member` e `family` (consigliato), non due collection.
-4. **Retention**: `agent_runs` resta a 90 giorni; i fatti non hanno retention ma passano a `retired` quando contraddetti.
+1. **PII nel golden set**: casi riscritti con nomi e date fittizi in `tests/fixtures/golden/`; run grezzi solo in Firestore, mai in git.
+2. **Canale di approvazione dei fatti appresi**: bottoni in Telegram, admin-only, TTL 7 giorni, audit `TELEGRAM`; `/api/v1` resta in sola lettura (§10 invariato).
+3. **Scope**: un solo campo `member`/`family`.
+4. **Retention**: `agent_runs` 90 giorni; i fatti senza retention ma `retired` quando contraddetti.
+5. **Rilascio**: tre minor — M13.1 `v0.20.0`, M13.2 `v0.21.0`, M13.3 `v0.22.0`; M14 slitta a `v0.23.0`.
+6. **Golden**: 40 casi di sviluppo + 10 held-out, refresh trimestrale, `prompt_version` su ogni run.
+
+## Realizzato in M13.1
+
+- Etichette `accepted`, `rejected`, `ignored`, `failed`, `corrected`, `answered`, `unlabeled` con precedenza dichiarata (`derive_label`); `answered` esiste perché un turno senza proposte non è «senza etichetta», e il denominatore del 90% sono i turni con proposta.
+- `resolution_reason` sull'azione: `member_rejected` ≠ `alternative_not_chosen` ≠ `expired` ≠ `failed`.
+- Correzione: `correction_of` all'avvio del turno verso un precedente `rejected`/`ignored`/`failed` entro 30 minuti; `superseded_by` alla conferma, quando il `result_ref` dell'azione tocca l'entità di un turno precedente. Solo scritture del bot: dal web servirebbe `origin_run_id` su ogni entità.
+- `prompt_version` = hash corto delle istruzioni statiche, su ogni run.
+- `app/cli/agent_eval.py` + `docs/learning-loop.md` con baseline da compilare e il gate («nessuna modifica a prompt o strumenti senza eval prima/dopo»).
+- Report domenicale dentro il job delle 04:00 (dopo `expire_actions`, prima della retention), `learning_reports` (`_id` = settimana ISO), riga Telegram agli admin con soli numeri.
+- Nessun indice nuovo: il report usa `agent_runs_created`; `learning_reports` usa `_id`.
+
 
 ## Fuori scope
 
