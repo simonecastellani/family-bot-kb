@@ -42,13 +42,15 @@ La memoria di M10 vive nel turno; i fatti appresi di M13 vivono in Firestore con
 
 **Rischio**: 50 casi sono pochi e invecchiano. Mitigazione: 40 di valutazione + 10 di held-out, refresh trimestrale dal report, set versionato.
 
-### M13.2 — Fatti appresi — `v0.21.0`
+### M13.2 — Fatti appresi — `v0.21.0`, in corso
 
 - Collection `learned_facts` (nome provvisorio, si fissa qui): `_id`, `scope` (`member`/`family`), `key`, `value`, `text`, `provenance` (run id + data), `support_count`, `status` (`proposed`/`active`/`retired`), `last_confirmed_at`, `version`. **Non** è `family_preferences`, che è il cibo di M8.2.
 - Estrazione **solo da scritture confermate**, mai da link/foto/testo non fidato: una serie con `rrule` confermata è un fatto; lo stesso orario ripetuto su più eventi confermati è un candidato con `support_count`.
 - Approvazione dell'admin **con bottoni in Telegram** (stessa logica conferma-prima-di-scrivere, TTL 7 giorni): `/api/v1` resta in sola lettura.
 - Iniezione nel system prompt: blocco delimitato «Fatti verificati», max 12 fatti / 600 caratteri, solo `active`, trattati come dati e non come istruzioni.
 - Dashboard: vista **admin-only** in sola lettura, con provenienza e stato.
+
+**Realizzato (2026-12-08)**: collection e dominio `learned_facts` (chiave univoca `scope`+`key`), estrazione notturna dalle sole serie `calendar.create` confermate e da input `text`/`voice` (link/foto/documenti esclusi), `support_count` = run distinti, massimo 3 proposte per notte; approvazione con bottoni Telegram `ft:<id>:<a|r>` riservata all'admin, TTL 7 giorni, audit `fact.approved`/`fact.retired`; iniezione di max 12 fatti / 600 caratteri in `<fatti_verificati>` (dati, non istruzioni); `GET /api/v1/learned-facts` admin-only e blocco read-only nella scheda Attività. **Restano**: task ricorrenti, orari ripetuti senza `rrule`, pensionamento su contraddizione, e la verifica (30 proposte a mano, due settimane di uso).
 
 **Criteri**: precisione ≥90% su 30 proposte verificate a mano; **0** fatti originati da contenuto non fidato; approvazione possibile solo all'admin; dopo 2 settimane, correzioni su richieste ricorrenti e token per turno in calo rispetto alla baseline M13.1.
 

@@ -41,6 +41,7 @@ Dal primer §6, "Collection":
 | `family_preferences` | un documento `_id = "family"`: allergie (vincolo duro), da evitare, note | M8.2; il backoffice è M8.4 |
 | `agent_runs` | input, tipo, modello, token, esito, **step incorporati** (con cap), `memory_messages`, **`label`** derivata, `correction_of`/`superseded_by`, `prompt_version` | visibile solo ad admin (M13.1) |
 | `learning_reports` | report settimanale aggregato (`_id` = settimana ISO): etichette, esiti delle azioni, token per membro, errori, `route`, `prompt_version` | M13.1; solo numeri, nessun contenuto della famiglia; nessun indice, si legge per `_id` |
+| `learned_facts` | fatti durevoli da scritture confermate: `scope` (`member`/`family`), `key` univoca, valore, frase, provenienza (run e membro), `support_count`, stato `proposed`/`active`/`retired`, scadenza della proposta | M13.2; indice unico su (`scope`, `key`) e su (`status`, `last_confirmed_at`) |
 | `audit_events` | actor, source, azione, entità, diff | |
 
 L'use case 4 (chores e carico) non viene modellato in questa fase.
