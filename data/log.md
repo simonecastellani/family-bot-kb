@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-08T20:23:57Z
+
+\## 2026-12-08 — decisioni per M13.3 (Laya) Sessione di pianificazione. Il lavoro su Laya resta in M13.3, dopo M13.2; si divide in M13.3a (anello di promozione), M13.3b (domande di Laya), M13.3c (dataset e gate). - **Domande come dato**: `--questions` + `QUESTIONS_VERSION`, set 60 congelate + 100 dev / 50 held-out reali fuori da git; scelta sulla precisione di `query` e sulla matrice di confusione. Si congelano **prima** di addestrare perché finiscono in ogni riga del dataset. - **Dataset a 5 classi**: `ingest` da `input_kind`, `chat` euristica + revisione, multi-intento scartati, `corrected` esclusi, dedupe normalizzato, tetti per classe, split per data e testo. - **Persistenza**: `routing_samples` in Firestore, oltre i 90 giorni di `agent_runs`. - **Kaggle solo sanitizzato**: sostituzioni deterministiche con valori finti plausibili, `--verify` come gate, revisione a campione; il grezzo resta in Firestore. Il dizionario locale è gitignored; `laya.py` non cita mai frasi vere. - **Canary rinviato per iscritto**: il percorso attivo non esiste (`llm_used` sempre `true`); M13.3 misura il gate offline, il canary delle sole `query` è un incremento suo. Aggiornati: [[progetto/m4-5-routing-locale]], [[progetto/m13-apprendimento-dall-uso]], [[architettura/sicurezza]], primer §10/§14, AGENTS.md.
+
 ## 2026-12-08T20:23:28Z
 
 concept_patch: progetto/m13-apprendimento-dall-uso
