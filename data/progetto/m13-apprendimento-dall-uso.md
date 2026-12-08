@@ -60,6 +60,16 @@ La memoria di M10 vive nel turno; i fatti appresi di M13 vivono in Firestore con
 
 **Criteri**: almeno 3 modifiche passate dal gate e rilasciate; nessuna regressione sul golden per 3 rilasci consecutivi; il gate del router o misurato o dichiarato esplicitamente rinviato.
 
+## Laya e fine-tuning (deciso il 2026-12-08)
+
+Il lavoro su Laya resta qui (M13.3), dopo i fatti appresi (M13.2), in tre incrementi: **M13.3a** anello di promozione, **M13.3b** domande di Laya, **M13.3c** dataset e gate.
+
+- **Domande come dato** (`--questions`, `QUESTIONS_VERSION`): si congelano **prima** di addestrare, perché finiscono in ogni riga del dataset. Set: 60 frasi congelate + 100 dev / 50 held-out reali, etichettati a mano e fuori da git. La variante si sceglie sulla **precisione di `query`** e sulla matrice di confusione, non solo sulla media.
+- **Dataset a 5 classi**: `ingest` dal canale (`input_kind`), `chat` euristica + revisione, turni multi-intento scartati, run `corrected` esclusi, dedupe normalizzato, tetti per classe, split per data e per testo.
+- **`routing_samples`** in Firestore oltre i 90 giorni di `agent_runs`; il testo grezzo non esce.
+- **Kaggle con dataset sanitizzato**: sostituzioni deterministiche con valori finti plausibili (non segnaposto), `--verify` come gate, revisione a campione. Dettagli in [[architettura/sicurezza]] e [[progetto/m4-5-routing-locale]].
+- **Canary rinviato per iscritto**: il percorso attivo non esiste (`llm_used` è sempre `true`); M13.3 misura il gate offline, il canary delle sole `query` sarà un incremento suo.
+
 ## Decisioni prese (2026-12-07)
 
 1. **PII nel golden set**: casi riscritti con nomi e date fittizi in `tests/fixtures/golden/`; run grezzi solo in Firestore, mai in git.
