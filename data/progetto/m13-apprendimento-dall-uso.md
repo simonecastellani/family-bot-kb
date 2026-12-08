@@ -75,7 +75,7 @@ La memoria di M10 vive nel turno; i fatti appresi di M13 vivono in Firestore con
 - `resolution_reason` sull'azione: `member_rejected` ≠ `alternative_not_chosen` ≠ `expired` ≠ `failed`.
 - Correzione: `correction_of` all'avvio del turno verso un precedente `rejected`/`ignored`/`failed` entro 30 minuti; `superseded_by` alla conferma, quando il `result_ref` dell'azione tocca l'entità di un turno precedente. Solo scritture del bot: dal web servirebbe `origin_run_id` su ogni entità.
 - `prompt_version` = hash corto delle istruzioni statiche, su ogni run.
-- `app/cli/agent_eval.py` + `docs/learning-loop.md` con baseline da compilare e il gate («nessuna modifica a prompt o strumenti senza eval prima/dopo»).
+- `app/cli/agent_eval.py` + `docs/learning-loop.md` con il gate («nessuna modifica a prompt o strumenti senza eval prima/dopo»). **Baseline misurata il 2026-12-08**: 40 casi × 3 giri, mediana **100,0%** (100 / 97,5 / 100), 1.494.705 token, `prompt_version` `cff3764af002`; il primo cambio passato dal gate è la data del prompt in italiano, mediana **100,0%** (100 / 100 / 95), 1.555.271 token, `385ca2df1542`. I 10 held-out non sono ancora stati eseguiti. Soglia predefinita 0,95.
 - Report domenicale dentro il job delle 04:00 (dopo `expire_actions`, prima della retention), `learning_reports` (`_id` = settimana ISO), riga Telegram agli admin con soli numeri.
 - Nessun indice nuovo: il report usa `agent_runs_created`; `learning_reports` usa `_id`.
 
