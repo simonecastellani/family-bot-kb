@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-08T17:50:51Z
+
+\## 2026-12-08 — M13.1: baseline del gate Prima esecuzione reale di `agent_eval` sul set da 40 casi (3 giri, `deepseek-v4.1-flash`). - before (data del prompt in inglese, `cff3764af002`): mediana 100,0% (100 / 97,5 / 100), 1.494.705 token. - after (data in italiano, `385ca2df1542`): mediana 100,0% (100 / 100 / 95), 1.555.271 token. Nessuna regressione. Il cambio di prompt è la correzione di un difetto vero: `strftime("%A %B")` seguiva il locale C e il modello vedeva «Monday 07 December» mentre doveva risolvere «sabato». `PROMPT_FORMAT_VERSION` ora entra nell'hash, altrimenti un cambio di composizione non cambierebbe `prompt_version`. Osservazioni per M13.3: `chat-05` (propone un menù a «aiutami a organizzare la settimana»), `ingest-03` (un link con scadenza diventa un evento invece di una scadenza), `task-07` (data relativa sbagliata in 1 giro su 3). Soglia `agent_eval` portata a 0,95. I 10 held-out restano non eseguiti.
+
 ## 2026-12-08T17:50:48Z
 
 concept_patch: progetto/m13-apprendimento-dall-uso
