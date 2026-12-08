@@ -76,6 +76,16 @@ Prime tre frasi reali (2026-11-21): `chat` 0,99 per un task, `task_write` 0,64 p
 - Cosa resta aperto e dove: fine-tuning, eval e canary della fase M4.5b, con il dataset da portare a ≥ 1.000 esempi; lo stato operativo del debito è in `{{repo:family-bot}}/AGENTS.md`.
 - La fase M4.5b confluisce in [[progetto/m13-apprendimento-dall-uso]] (M13.3): l'anello fornisce export periodico, qualità del dataset e canary.
 
+## Decisioni per M4.5b (2026-12-08)
+
+Il lavoro su Laya resta dentro [[progetto/m13-apprendimento-dall-uso]] (M13.3), dopo i fatti appresi (M13.2). Obiettivi: **migliore formulazione delle domande** (nessun training) e **dataset per il fine-tuning**. L'ordine non è libero: le domande finiscono in ogni riga del dataset, quindi si congelano prima di addestrare.
+
+1. **Domande come dato**: `routing_eval --questions file.json` e `QUESTIONS_VERSION`; la variante vincente si sceglie su **precisione di `query`** (una falsa `query` su una scrittura è il danno vero), accuratezza per workflow, matrice di confusione, 3 giri. Set: 60 frasi congelate + 100 dev / 50 held-out reali, etichettati a mano e fuori da git.
+2. **Dataset a 5 classi**: oggi `workflow_from_steps` ne copre 3. `ingest` si etichetta da `input_kind` (`link`/`image`/`document`) con precedenza sui tool; `chat` = `answered` senza tool **più revisione** a campione; turni multi-intento scartati; run `corrected` esclusi (il tool scelto era sbagliato).
+3. **Persistenza**: `routing_samples` in Firestore (testo, etichetta, `questions_version`, run di origine), oltre i 90 giorni di `agent_runs`.
+4. **Kaggle solo sanitizzato**: nomi, luoghi, contatti e URL sostituiti con valori finti plausibili e deterministici; `--verify` come gate; revisione a campione; il grezzo resta in Firestore. Dettagli in [[architettura/sicurezza]].
+5. **Canary**: il percorso attivo non esiste (`llm_used` è sempre `true`); M13.3 misura il gate offline e mette per iscritto il rinvio del canary delle sole `query`, che avrà un incremento suo.
+
 ## Collegamenti
 
 Regole dell'agente in [[architettura/agente]]; dipendenza homelab e secret in [[infrastruttura/inventario]]; fonti in [[sources/2026-11-13-primer-md-fonte-di-verita-del-progetto-family-bot]].

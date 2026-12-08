@@ -56,6 +56,7 @@ Configurazione del provider di identità per la dashboard (fase M5). La regola d
 
 - Testo, trascrizioni, contenuto del calendario e testo OCR dei documenti escono verso il provider LLM: minimizzare ciò che si invia.
 - Il file di un documento (M8.1) resta su Cloud Storage **solo mentre viene letto**: il worker lo cancella appena finita l'estrazione, riuscita o fallita. Il PDF esce verso Document AI (multi-regione `eu`), le immagini verso Cloud Vision (`eu`); il testo letto è non fidato.
+- **Dataset per il fine-tuning di Laya (M4.5b, dentro M13.3)**: il testo reale resta in `routing_samples` su Firestore e **esce solo sanitizzato**. Nomi, luoghi, contatti e URL sono sostituiti con valori finti plausibili (non segnaposto: creerebbero uno scarto con il testo servito in produzione); date e orari restano, sono segnale. Un passaggio `--verify` con lo stesso dizionario fallisce se resta qualcosa e un campione si legge a mano prima dell'upload su Kaggle. Le `criteria` di Laya non citano mai frasi vere: sono in git.
 - Scegliere regioni UE dove supportate dalle quote gratuite (da verificare).
 - Output sempre escapato; nessun HTML generato dall'LLM è reso senza sanitizzazione.
 
