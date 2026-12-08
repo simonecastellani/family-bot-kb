@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-08T21:23:23Z
+
+\## 2026-12-08 — M13.2 (fatti appresi): implementato Tag locale **v0.20.0** creato su `main` (non pushato: il push fa partire il deploy). Backend: `learned_facts` (dominio, repository Mongo/memoria, indici unici `(scope, key)` e `(status, last_confirmed_at)`), estrazione notturna dalle sole serie `calendar.create` confermate con input `text`/`voice` (link/foto/documenti esclusi), `support_count` = run distinti, max 3 proposte per notte. Approvazione con bottoni `ft:<id>:<a|r>`, solo admin, TTL 7 giorni, audit `fact.approved`/`fact.retired`. Iniezione di max 12 fatti / 600 caratteri in `<fatti_verificati>` (dati, non istruzioni) con `PROMPT_FORMAT_VERSION` aggiornato (`31b975e2d8cc`). API `GET /api/v1/learned-facts` admin-only e blocco read-only nella scheda Attività. Test: 776 Python, 72 SPA, ruff e pyright puliti. Restano: task ricorrenti, orari ripetuti senza `rrule`, pensionamento su contraddizione; la verifica di M13.2 (30 proposte a mano, due settimane d'uso) e la misura del nuovo prompt con `agent_eval` prima del tag `v0.21.0`.
+
 ## 2026-12-08T21:22:24Z
 
 concept_batch (3 operation(s)):
