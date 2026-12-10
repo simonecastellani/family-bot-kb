@@ -9,7 +9,7 @@ timestamp: 2026-12-05
 
 Milestone registrata il 2026-11-28, **dopo M9, M10, M11 e M12 (redesign della SPA e pannello admin)**: quando ci sono monitoraggio, memoria breve e configurazione centralizzata, l'anello di apprendimento può appoggiarsi a loro. Non si apre prima: una milestone alla volta ([[progetto/roadmap]]). Chores e carico restano **M14**.
 
-**Stato: in corso.** M13.1 (misura) è implementata in `v0.20.0`: etichette derivate su `agent_runs`, correzioni collegate, set golden (40 + 10 held-out) con `agent_eval`, report settimanale in `learning_reports` e etichetta nel log agente. Restano M13.2 (fatti) e M13.3 (anello e router).
+**Stato: in corso.** M13.1 (misura) è **chiusa** (`v0.20.0`, 2026-12-10): etichette derivate su `agent_runs`, correzioni collegate, set golden (40 + 10 held-out) con `agent_eval`, report settimanale in `learning_reports` e etichetta nel log agente. In produzione (revisione `family-bot-api-00064-hez`), con prova dal telefono riuscita: una run `confermata`, una `rifiutata`, una correzione `corretta`; cifre del gate in `docs/learning-loop.md` (100,0% prima/dopo). M13.2 (fatti) è in corso; M13.3 (anello e router) resta.
 
 ## Obiettivo
 
