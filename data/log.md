@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-10T13:06:19Z
+
+concept_patch: progetto/m13-apprendimento-dall-uso
+
 ## 2026-12-10T12:41:03Z
 
 \## 2026-12-10 — M13.1 chiusa: v0.20.0 in produzione, prova riuscita Push di `main` (`c5a7574`) e del tag `v0.20.0`: tre workflow verdi (deploy, ci, dashboard). Deploy: migrazioni (1m04s), canary senza traffico, smoke su `/livez`/version, traffico al 100% sulla revisione **`family-bot-api-00064-hez`**. Prova dal telefono riuscita: una run `confermata`, una `rifiutata`, una correzione entro 30 minuti marcata `corretta`. Baseline del gate già misurata (100,0% prima/dopo, `docs/learning-loop.md`). M13.1 è chiusa. M13.2 (fatti appresi) è in corso: backend, approvazione a bottoni e vista admin implementati; restano task ricorrenti, orari ripetuti, pensionamento su contraddizione e la verifica (30 proposte a mano, due settimane).
