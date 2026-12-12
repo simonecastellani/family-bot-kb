@@ -25,6 +25,7 @@ Un errore del worker — come il 401 dell'audience che ha bloccato il primo docu
 - `docs/runbook.md`: bot muto, worker 401/403, documenti fermi in coda, promemoria non arrivati, errori Google API/quota, rollback API e SPA, come si legge una traccia.
 - Dashboard e policy **JSON versionate** in `deploy/monitoring/`, applicate con `gcloud` e registrate in inventario; canale **email**.
 - Alert preferibilmente **log-based**: 5xx API, **401/403 sugli endpoint interni** (avrebbe preso l'incidente di M8.1), errori worker, tentativi Cloud Tasks; uptime `/livez` e `/readyz` (metriche Uptime esenti); budget già esistente.
+- **Rumore e segnale (2026-12-13)**: la policy `API 5xx` esclude `/readyz` e `/livez`, che restano coperti dagli uptime: un check isolato che fallisce (istanza in spegnimento, connessione Firestore resettata) non è un guasto. Un `504` su `/telegram/webhook` invece è il taglio dei 60 s di Cloud Run su un turno lento: il runbook lo distingue dal 5xx applicativo, e il turno ha un budget (`AGENT_TURN_TIMEOUT_SECONDS`, 50 s) con il planner a 35 s e `max_retries=0`.
 - Prova controllata: un documento con oggetto mancante accodato dal client locale deve produrre traccia + email; poi si ripulisce.
 - SLO di partenza: disponibilità 99,5%, successo worker 99%, promemoria entro 5 minuti.
 
