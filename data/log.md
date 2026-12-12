@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-12T08:29:52Z
+
+\## 2026-12-12 — M13.2 in produzione: v0.21.0 Tag `v0.21.0` su `main` (`7fa0d22`), deploy verde: migrazione indici `learned_facts`, canary, smoke su `/livez`/versione, traffico al 100% sulla revisione **`family-bot-api-00066-jer`**. Stato aggiornato in primer, AGENTS, roadmap e pagina M13. In produzione: estrazione notturna dalle serie (calendario e task) e dalle routine da tre conferme, proposta all'admin con bottoni, iniezione in `<fatti_verificati>`, vista read-only in Attività. La verifica di M13.2 (30 proposte a mano, due settimane, `agent_eval` del prompt `31b975e2d8cc`) è in corso e precede M13.3. Resta aperto il pensionamento su cancellazione della serie.
+
 ## 2026-12-12T08:29:38Z
 
 concept_batch (2 operation(s)):
