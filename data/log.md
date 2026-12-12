@@ -1,5 +1,11 @@
 # Log
 
+## 2026-12-12T08:29:38Z
+
+concept_batch (2 operation(s)):
+- progetto/m13-apprendimento-dall-uso
+- progetto/roadmap
+
 ## 2026-12-10T13:07:08Z
 
 \## 2026-12-10 — M13.2: tre pezzi mancanti - **Task ricorrenti** come fatti (`task.series:…`), stessa regola settimanale/giornaliera delle serie di calendario. - **Routine**: tre eventi confermati con lo stesso titolo nello stesso giorno e ora, senza `rrule`, diventano un candidato (`calendar.repeat:…`, "di solito ogni martedì alle 18:30"); sotto tre è una coincidenza. Se esiste già una serie esplicita sullo stesso titolo, la serie vince. - **Pensionamento su cambio**: approvare un fatto nuovo sullo stesso soggetto (stesso prefisso e titolo, valore diverso) ritira il vecchio, con audit `fact.retired` e motivo `superseded`. Resta aperto il pensionamento su **cancellazione** della serie: il payload della cancellazione porta gli id delle occorrenze, non il master. Test: 781 Python verdi.
