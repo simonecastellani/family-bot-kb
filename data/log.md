@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-13T14:09:11Z
+
+\## 2026-12-13 — M13.2b: categorie, recupero, ritiro, report al lunedì Su indicazione dell'operatore, il blocco statico «12 fatti più recenti» diventa **nucleo + recupero**: - `category` sul fatto (`identity`/`constraint`/`routine`/`place`); i fatti esistenti si mappano dal prefisso della chiave. - Identità e vincoli sempre nel prompt; routine e luoghi solo se la richiesta li tocca, con recupero **lessicale** deterministico (stopword italiane, nessun modello) dietro `GetLearnedFactsService`, budget 12/600 invariato. - La conferma cita il fatto; **Ritira** per un fatto attivo dall'API admin (audit `fact.retired`, idempotente) con bottone in Attività; pulizia notturna delle proposte scadute con audit. - Report settimanale spostato al **lunedì**: riporta la settimana appena conclusa, non quella finita sei giorni prima (il primo report copriva W49, prima del deploy di M13.1: 0/13 etichettati era atteso). - Regola scritta in primer e AGENTS: **fatti = verità stabili; stato calcolato (carico, settimana, spesa) = tool**. M14 nasce con questa regola. Test: 793 Python, 74 SPA. Commit `9d7ca2e` **non pushato**: il push deployerebbe la SPA con il bottone Ritira prima dell'API che lo serve. Serve un rilascio (patch `v0.21.1` o `v0.22.0`).
+
 ## 2026-12-13T14:08:27Z
 
 concept_batch (3 operation(s)):
