@@ -1,7 +1,7 @@
 ---
 review_after: 2027-01-31
 status: active
-timestamp: 2026-11-29
+timestamp: 2026-12-13
 title: Idee ed evolutive
 type: Pagina
 ---
@@ -22,8 +22,10 @@ percorso di promozione.
 | **I2 — Menu dalla dispensa** | Lista = fabbisogno − dispensa, oppure menu da ciò che risulta; il piano confermato consuma | I1, M8.2 |
 | **I3 — Volantini e spesa conveniente** | Confronto tra insegne diverse dai volantini della settimana, al massimo due opzioni, prezzi non conservati | I2, negozi scelti |
 | **I4 — Due preparazioni, un paniere** | Ogni cena offre una versione lunga e una corta con gli stessi ingredienti; la scelta si fa quella sera | M8.2, M8.3 |
+| **I5 — App nativa Android** | Al posto di Telegram: schermate vere, FCM, Firebase Auth; Telegram si spegne quando l'app copre tutto | canale, M12, M13 |
 
-Ordine suggerito, dal più economico: **I4 → I1 → I2 → I3**.
+Ordine suggerito, dal più economico: **I4 → I1 → I2 → I3**, con **I5** in
+fondo perché è un cambio di piattaforma, non una funzione.
 
 ## Perché non sono milestone
 
@@ -34,6 +36,8 @@ Ordine suggerito, dal più economico: **I4 → I1 → I2 → I3**.
   aprire senza progetto.
 - I1/I2 toccano il modello dati (dispensa, consumo) e la regola «la spesa è
   derivata»: vanno scritte nel primer prima di qualsiasi collection.
+- I5 non è una funzione: tocca ogni capacità (vocali, foto, conferme,
+  promemoria, approvazioni, report) e non si apre senza un progetto di canale.
 
 ## Vincoli già decisi (2026-11-29)
 
@@ -50,6 +54,22 @@ Ordine suggerito, dal più economico: **I4 → I1 → I2 → I3**.
 - **I3 confronta insegne diverse**, non solo punti vendita della stessa catena;
   i due negozi comodi del paese vicino sono la configurazione iniziale, i
   dettagli arriveranno.
+
+## I5 — una piattaforma, non una funzione
+
+- **Niente big-bang**: Telegram resta acceso durante la transizione e la stessa
+  proposta si conferma da entrambi i canali, sullo stesso stato — non due verità.
+- **Il canale va dietro una porta** (`Notifier`/`Channel`) prima di scrivere
+  l'app: oggi worker e servizi conoscono Telegram.
+- **Identità**: Firebase Auth (email) al posto di `telegram_user_id`; token FCM
+  per dispositivo, notifiche spente e cambio dispositivo gestiti come oggi.
+- **La via più economica prima del nativo** è una PWA installabile della SPA
+  attuale (push Android, fotocamera, icona in home): copre la maggior parte dei
+  bisogni senza Play Store né CI Android.
+- **Android nativo esclude gli iPhone**: se in famiglia ce ne sono, serve
+  cross-platform (Flutter/KMP) o la PWA.
+- Media e file restano **effimeri** (vocali mai salvati, documenti cancellati
+  dopo l'estrazione); il turno e i suoi limiti (50 s, budget) non cambiano.
 
 ## Promozione
 

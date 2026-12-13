@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-13T14:08:27Z
+
+concept_patch: progetto/idee-evolutive
+
 ## 2026-12-12T23:30:32Z
 
 2026-12-13 — incidente 504 sul webhook e debito del turno asincrono. Un timeout del provider LLM sul planner (6 chiamate in 184 s, `plan_week_menu` richiamato due volte dal modello) ha superato i 60 s di Cloud Run: 504 su `/telegram/webhook`, Telegram ha ritentato (dedupe per `update_id`), risposta tre minuti dopo. Chiuso il sintomo: budget del turno 50 s (`AGENT_TURN_TIMEOUT_SECONDS`), planner 35 s con `max_retries=0`, guardia che vieta il secondo `plan_week_menu`, alert `API 5xx` senza `/readyz` e `/livez`. `agent_eval`: 100,0% prima e dopo. La soluzione strutturale (ack immediato + turno su Cloud Tasks) è registrata come debito di M14 nel primer §14.
