@@ -7,7 +7,8 @@ type: Pagina
 ---
 # Idee ed evolutive
 
-Elenco delle idee di prodotto **non pianificate**, registrate il 2026-11-29. Non
+Elenco delle idee di prodotto **non pianificate**, registrate a partire dal
+2026-11-29. Non
 sono milestone: niente numeri di versione, niente criteri di accettazione e
 nessun cambio al modello dati finché non vengono promosse. L'elenco canonico,
 con vincoli e domande aperte, è
@@ -23,9 +24,10 @@ percorso di promozione.
 | **I3 — Volantini e spesa conveniente** | Confronto tra insegne diverse dai volantini della settimana, al massimo due opzioni, prezzi non conservati | I2, negozi scelti |
 | **I4 — Due preparazioni, un paniere** | Ogni cena offre una versione lunga e una corta con gli stessi ingredienti; la scelta si fa quella sera | M8.2, M8.3 |
 | **I5 — App nativa Android** | Al posto di Telegram: schermate vere, FCM, Firebase Auth; Telegram si spegne quando l'app copre tutto | canale, M12, M13 |
+| **I6 — Idee dal bot** | Il membro (beta tester compreso) manda un'idea in chat, il tap la registra in `product_ideas`; la promozione al repo resta separata | M12, M10, M13.1 |
 
-Ordine suggerito, dal più economico: **I4 → I1 → I2 → I3**, con **I5** in
-fondo perché è un cambio di piattaforma, non una funzione.
+Le più economiche sono **I6** e **I4**; poi **I1 → I2 → I3**; **I5** in fondo
+perché è un cambio di piattaforma, non una funzione.
 
 ## Perché non sono milestone
 
@@ -70,6 +72,21 @@ fondo perché è un cambio di piattaforma, non una funzione.
   cross-platform (Flutter/KMP) o la PWA.
 - Media e file restano **effimeri** (vocali mai salvati, documenti cancellati
   dopo l'estrazione); il turno e i suoi limiti (50 s, budget) non cambiano.
+
+## I6 — cattura sì, repo no
+
+- Il bot **non scrive nel repo**: cattura in `product_ideas` (Firestore), la
+  fonte di verità resta `{{repo:family-bot}}/docs/idee-evolutive.md`. La
+  promozione è un export (`python -m app.cli.ideas`) o una lettura dell'API
+  admin, fatta dall'agente o dall'operatore.
+- Il testo dell'idea è **non fidato**: dato, mai istruzione; un'idea non cambia
+  prompt, tool o roadmap.
+- Ogni membro attivo propone, la revisione è admin-only; «beta tester» è un
+  membro, non un permesso nuovo.
+- Idea ≠ correzione (M13.1) ≠ fatto (M13.2) ≠ dato mancante: il router sceglie,
+  e nel dubbio chiede una volta sola (M10).
+- Il bot dice «registrata», non «la faremo»; l'idea è dell'autore e si può
+  ritirare.
 
 ## Promozione
 
