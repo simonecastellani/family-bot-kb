@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-13T14:23:22Z
+
+\## 2026-12-13 — v0.21.1 in produzione Tag `v0.21.1` su `main` (`bc6c44b`), deploy verde: migrazione, canary, smoke (4s), traffico al 100% sulla revisione **`family-bot-api-00068-poq`**. `ci` e `dashboard` verdi. In produzione rispetto a v0.21.0: categorie sui fatti e recupero per richiesta (identità e vincoli sempre, routine e luoghi solo se toccati), conferma che cita il fatto, bottone **Ritira** per un fatto attivo (API admin, audit), pulizia notturna delle proposte scadute, report settimanale al **lunedì** (la settimana appena conclusa). Stato aggiornato in primer, AGENTS, roadmap e pagina M13. Da verificare: il report di lunedì 14 (W50, prime etichette vere), il recupero dei fatti (una domanda sulla lavatrice li usa, un evento nuovo no), il bottone Ritira. Le due proposte del 13 scadono il 20 se ignorate.
+
 ## 2026-12-13T14:23:11Z
 
 concept_batch (2 operation(s)):
