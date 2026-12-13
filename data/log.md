@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-13T15:20:33Z
+
+2026-12-13 — v0.21.2 in produzione (revisione family-bot-api-00070-jes): il planner delle cene passa a `gpt-6-luna` (PLANNER_MODEL), chat ed extractor restano su deepseek-v4.1-flash. Misure: sul modello della chat la settimana andava in timeout a 39-55 s (6 chiamate, 504 sul webhook il 12 e 13/12); su gpt-6-luna 5-12 s. Budget invariati (turno 50 s, planner 35 s, max_retries=0). Trade-off accettato: il provider trattiene le richieste 30 giorni (deepseek e glm-5.3-flash sarebbero 0 giorni); annotato nel primer §14 accanto al debito del provider. Costo: ~$0,0005 per menù, allowance Go $15/mese (~30k menù) e consumo mensile a 0%.
+
 ## 2026-12-13T14:23:22Z
 
 \## 2026-12-13 — v0.21.1 in produzione Tag `v0.21.1` su `main` (`bc6c44b`), deploy verde: migrazione, canary, smoke (4s), traffico al 100% sulla revisione **`family-bot-api-00068-poq`**. `ci` e `dashboard` verdi. In produzione rispetto a v0.21.0: categorie sui fatti e recupero per richiesta (identità e vincoli sempre, routine e luoghi solo se toccati), conferma che cita il fatto, bottone **Ritira** per un fatto attivo (API admin, audit), pulizia notturna delle proposte scadute, report settimanale al **lunedì** (la settimana appena conclusa). Stato aggiornato in primer, AGENTS, roadmap e pagina M13. Da verificare: il report di lunedì 14 (W50, prime etichette vere), il recupero dei fatti (una domanda sulla lavatrice li usa, un evento nuovo no), il bottone Ritira. Le due proposte del 13 scadono il 20 se ignorate.
