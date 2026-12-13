@@ -1,5 +1,11 @@
 # Log
 
+## 2026-12-13T14:23:11Z
+
+concept_batch (2 operation(s)):
+- progetto/m13-apprendimento-dall-uso
+- progetto/roadmap
+
 ## 2026-12-13T14:12:58Z
 
 concept_patch: progetto/idee-evolutive
