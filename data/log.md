@@ -2,6 +2,13 @@
 
 ## 2026-12-13T14:08:27Z
 
+concept_batch (3 operation(s)):
+- architettura/modello-dati
+- architettura/agente
+- progetto/m13-apprendimento-dall-uso
+
+## 2026-12-13T14:08:27Z
+
 concept_patch: progetto/idee-evolutive
 
 ## 2026-12-12T23:30:32Z

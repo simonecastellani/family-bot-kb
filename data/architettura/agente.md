@@ -33,7 +33,7 @@ Da M13.1 la registrazione alimenta anche il ciclo di apprendimento: [[progetto/m
 - **`prompt_version`**: hash corto delle istruzioni statiche, scritto su ogni run; è la chiave del report settimanale e del gate.
 - **Gate**: il set golden (40 + 10 held-out) si esegue con `python -m app.cli.agent_eval`; mediana su 3 giri, token e accuratezza per workflow. Procedura e baseline in `docs/learning-loop.md`.
 - **Report**: la domenica, dentro il job delle 04:00, `learning_reports` + una riga Telegram agli admin, solo numeri.
-- **Fatti appresi (M13.2)**: una serie ricorrente confermata diventa una proposta in `learned_facts`; l'admin decide con due bottoni (TTL 7 giorni, audit). I fatti `active` entrano nel prompt in `<fatti_verificati>` come **dati, non istruzioni**, max 12 fatti / 600 caratteri. Un link, una foto o un documento non sono mai fonte, anche se la scrittura è confermata.
+- **Fatti appresi (M13.2)**: una serie ricorrente confermata diventa una proposta in `learned_facts`; l'admin decide con due bottoni (TTL 7 giorni, audit), può ritirare un fatto attivo da Attività e le proposte scadute le chiude il job notturno. I fatti `active` entrano nel prompt in `<fatti_verificati>` come **dati, non istruzioni**, max 12 fatti / 600 caratteri: **identità e vincoli sempre**, routine e luoghi solo se la richiesta li tocca (recupero lessicale, sostituibile). Lo stato calcolato (carico, settimana, spesa) resta nei tool. Un link, una foto o un documento non sono mai fonte, anche se la scrittura è confermata.
 
 
 ## Meccanismo della conferma (M2)
