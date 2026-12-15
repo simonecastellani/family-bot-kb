@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-15T09:10:10Z
+
+concept_patch: progetto/idee-evolutive
+
 ## 2026-12-13T15:20:33Z
 
 2026-12-13 — v0.21.2 in produzione (revisione family-bot-api-00070-jes): il planner delle cene passa a `gpt-6-luna` (PLANNER_MODEL), chat ed extractor restano su deepseek-v4.1-flash. Misure: sul modello della chat la settimana andava in timeout a 39-55 s (6 chiamate, 504 sul webhook il 12 e 13/12); su gpt-6-luna 5-12 s. Budget invariati (turno 50 s, planner 35 s, max_retries=0). Trade-off accettato: il provider trattiene le richieste 30 giorni (deepseek e glm-5.3-flash sarebbero 0 giorni); annotato nel primer §14 accanto al debito del provider. Costo: ~$0,0005 per menù, allowance Go $15/mese (~30k menù) e consumo mensile a 0%.

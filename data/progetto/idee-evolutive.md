@@ -1,7 +1,7 @@
 ---
 review_after: 2027-01-31
 status: active
-timestamp: 2026-12-13
+timestamp: 2026-12-15
 title: Idee ed evolutive
 type: Pagina
 ---
@@ -25,9 +25,11 @@ percorso di promozione.
 | **I4 — Due preparazioni, un paniere** | Ogni cena offre una versione lunga e una corta con gli stessi ingredienti; la scelta si fa quella sera | M8.2, M8.3 |
 | **I5 — App nativa Android** | Al posto di Telegram: schermate vere, FCM, Firebase Auth; Telegram si spegne quando l'app copre tutto | canale, M12, M13 |
 | **I6 — Idee dal bot** | Il membro (beta tester compreso) manda un'idea in chat, il tap la registra in `product_ideas`; la promozione al repo resta separata | M12, M10, M13.1 |
+| **I7 — Lista condivisa** | Voci senza assegnatario che ogni membro può prendere e spuntare; chi ha completato e quando resta registrato; dato di partenza del carico | M1, M12.4, M14 |
 
-Le più economiche sono **I6** e **I4**; poi **I1 → I2 → I3**; **I5** in fondo
-perché è un cambio di piattaforma, non una funzione.
+Le più economiche sono **I6** e **I4**; poi **I1 → I2 → I3**; **I7** si valuta
+insieme a M14, di cui è il dato di partenza; **I5** in fondo perché è un cambio
+di piattaforma, non una funzione.
 
 ## Perché non sono milestone
 
@@ -87,6 +89,18 @@ perché è un cambio di piattaforma, non una funzione.
   e nel dubbio chiede una volta sola (M10).
 - Il bot dice «registrata», non «la faremo»; l'idea è dell'autore e si può
   ritirare.
+
+## I7 — la spunta che alimenta il carico
+
+- Oggi `assignee_id` è obbligatorio e `completed_by` esiste già sulle
+  occorrenze: la parte nuova è una lista condivisa di voci **senza assegnatario**,
+  spuntabile da ogni membro attivo, con chi e quando visibili.
+- La spunta è una scrittura autenticata con audit `Source.WEB`, come le spunte
+  della spesa (M12.4); reversibile da chi l'ha fatta o da un admin.
+- Il conteggio per persona esiste per costruzione: è l'ingresso deterministico
+  del carico di M14, non una stima dell'LLM.
+- Si promuove insieme a M14: se M14 parte senza questa lista, la prima cosa da
+  costruire è la spunta per persona.
 
 ## Promozione
 
