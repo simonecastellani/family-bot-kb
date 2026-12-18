@@ -14,4 +14,3 @@ title: Sources
 
 ## New pages
 
-- [ChromeDevTools/chrome-devtools-mcp — Chrome DevTools MCP per agenti](2026-12-18-chromedevtools-chrome-devtools-mcp-chrome-devtools-mcp-per-a.md)

@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-18T15:42:22Z
+
+concept_delete: sources/2026-12-18-chromedevtools-chrome-devtools-mcp-chrome-devtools-mcp-per-a
+
 ## 2026-12-18T15:42:16Z
 
 concept_delete: sviluppo/chrome-devtools-mcp
