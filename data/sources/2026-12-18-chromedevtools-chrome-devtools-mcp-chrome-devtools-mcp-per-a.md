@@ -13,7 +13,7 @@ ingested_at: "2026-12-18T15:24:02Z"
 ---
 # ChromeDevTools/chrome-devtools-mcp — Chrome DevTools MCP per agenti
 
-Fonte primaria: [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) (README consultato il 2026-12-18). Pagina di conoscenza: [[sviluppo/chrome-devtools-mcp]].
+Fonte primaria: [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) (README consultato il 2026-12-18).
 
 ## Cos'è
 
