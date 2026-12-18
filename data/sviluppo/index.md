@@ -12,6 +12,7 @@ title: Sviluppo
 - [Skill di sviluppo della KB](skill-di-sviluppo.md)
 
 <!-- cartographer:index begin — generated from this map's concepts; edit outside the block -->
+- [[sviluppo/chrome-devtools-mcp]] — Chrome DevTools MCP
 - [[sviluppo/convenzioni-agenti]] — Convenzioni per l'agente
 - [[sviluppo/qualita]] — Qualità del codice
 - [[sviluppo/skill-di-sviluppo]] — Skill di sviluppo della KB

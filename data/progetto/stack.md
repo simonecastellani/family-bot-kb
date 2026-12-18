@@ -1,7 +1,7 @@
 ---
 title: Stack tecnologico
 type: Pagina
-provenance: [sources/2026-11-13-primer-md-fonte-di-verita-del-progetto-family-bot]
+provenance: [sources/2026-11-13-primer-md-fonte-di-verita-del-progetto-family-bot, sources/2026-12-18-chromedevtools-chrome-devtools-mcp-chrome-devtools-mcp-per-a]
 status: active
 timestamp: 2026-11-16
 ---
@@ -42,6 +42,7 @@ Stato **[Default]**: scelte di partenza, non ancora confermate.
 Stato **[Default]**.
 
 - `uv`, `ruff`, `pyright`, `pytest`, `pre-commit`, Docker.
+- **Browser per agenti**: [[sviluppo/chrome-devtools-mcp]] (ChromeDevTools/chrome-devtools-mcp), strumento esterno per coding agent.
 
 
 ## Decisioni prese in M2
