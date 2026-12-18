@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-18T15:42:36Z
+
+Chiarita la richiesta dell'operatore: annullato l'ingest della fonte ChromeDevTools/chrome-devtools-mcp (rimossi fonte e pagina, ripristinato progetto/stack). Aggiunti gli artefatti KB mcp/chrome-devtools.json (stdio: npx -y chrome-devtools-mcp@latest) e skills/chrome-devtools/SKILL.md dal repository ChromeDevTools/chrome-devtools-mcp.
+
 ## 2026-12-18T15:42:22Z
 
 concept_delete: sources/2026-12-18-chromedevtools-chrome-devtools-mcp-chrome-devtools-mcp-per-a
