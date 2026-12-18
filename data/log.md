@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-18T15:22:24Z
+
+source_register: sources/2026-12-18-chromedevtools-chrome-devtools-mcp-chrome-devtools-mcp-per-a
+
 ## 2026-12-15T09:10:10Z
 
 concept_patch: progetto/idee-evolutive
