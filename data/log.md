@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-18T15:24:09Z
+
+Ingest di ChromeDevTools/chrome-devtools-mcp (README del 2026-12-18): registrata la fonte sources/2026-12-18-chromedevtools-chrome-devtools-mcp-chrome-devtools-mcp-per-a con distillazione di funzioni, requisiti, configurazione MCP/CLI, skill, privacy e limiti; creata la pagina sviluppo/chrome-devtools-mcp e collegata da progetto/stack (Tooling).
+
 ## 2026-12-18T15:24:03Z
 
 concept_patch: sources/2026-12-18-chromedevtools-chrome-devtools-mcp-chrome-devtools-mcp-per-a
