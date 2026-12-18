@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-18T15:42:16Z
+
+concept_delete: sviluppo/chrome-devtools-mcp
+
 ## 2026-12-18T15:42:10Z
 
 concept_patch: progetto/stack
