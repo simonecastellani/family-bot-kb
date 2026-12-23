@@ -17,3 +17,24 @@ terms:
   - canonical: M2
     aliases: []
     forbidden: []
+  - canonical: M4
+    aliases: []
+    forbidden: []
+  - canonical: M5
+    aliases: []
+    forbidden: []
+  - canonical: M8
+    aliases: []
+    forbidden: []
+  - canonical: M13
+    aliases: []
+    forbidden: []
+  - canonical: IAM
+    aliases: []
+    forbidden: []
+  - canonical: OCR
+    aliases: []
+    forbidden: []
+  - canonical: SPA
+    aliases: []
+    forbidden: []
