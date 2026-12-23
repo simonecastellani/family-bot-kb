@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-23T23:25:56Z
+
+kb-doctor: findings 0 -> 0, fixable 0 -> 0, review 8 -> 1, open_markers 0 -> 0 Added terms to glossary.yaml (operator-approved): M4, M5, M8, M13, IAM, OCR, SPA — closes 7 glossary_gap review items. Observation map_misfit on architettura/agente: decided to leave as is (architectural page; links to progetto reflect the description).
+
 ## 2026-12-18T15:42:36Z
 
 Chiarita la richiesta dell'operatore: annullato l'ingest della fonte ChromeDevTools/chrome-devtools-mcp (rimossi fonte e pagina, ripristinato progetto/stack). Aggiunti gli artefatti KB mcp/chrome-devtools.json (stdio: npx -y chrome-devtools-mcp@latest) e skills/chrome-devtools/SKILL.md dal repository ChromeDevTools/chrome-devtools-mcp.
