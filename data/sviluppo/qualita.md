@@ -36,12 +36,18 @@ Un solo workflow, `.github/workflows/ci.yml`, su `ubuntu-latest`, con due job in
 
 | Job | Timeout | Cosa fa |
 |---|---|---|
-| `python` | 10 min | checkout, `astral-sh/setup-uv@v5` con cache, installazione dal lockfile (`uv sync --frozen`) e poi in ordine i quattro controlli di `## Comandi del repo` (ruff check, ruff format, pyright, pytest) |
+| `python` | 10 min | checkout con storia completa, `astral-sh/setup-uv@v5` con cache, installazione dal lockfile (`uv sync --frozen`), i quattro controlli di `## Comandi del repo` (ruff check, ruff format, pyright, `pytest --cov=app --cov-report=xml`) e l'analisi SonarCloud |
 | `docker` | 15 min | build dell'immagine `family-bot-api:ci` dal `Dockerfile` e validazione del compose con `docker compose config`; non avvia i servizi |
 
 - Una sola versione di Python, quella fissata dal progetto: nessuna matrice di versioni.
 - Il job `docker` non esegue test e non pubblica l'immagine: verifica solo che Dockerfile e compose restino validi.
 - Il deploy e l'autenticazione verso Google Cloud non stanno in questo workflow: la federazione è descritta in [[infrastruttura/eventi-e-ci]].
+
+## SonarCloud (M16)
+
+L'analisi gira in CI nel job `python` di `ci.yml`, dopo i test: `SonarSource/sonarqube-scan-action` pinnata a commit SHA (`v9.0.0`), `SONAR_TOKEN` come secret GitHub (i PR da fork lo saltano). `sonar-project.properties` fissa progetto (`simonecastellani_family-bot`), organizzazione (`simonecastellani`), sorgenti (`app`, `dashboard/src`, `.github`, `Dockerfile`, `docker-compose.yml`), test (`tests`), esclusioni e il report di copertura Python da `pytest-cov`.
+
+L'Automatic Analysis di SonarCloud è disattivata: due analisi sullo stesso progetto si sovrascrivono. Fino a M20 il quality gate è solo **segnalante** (nessun `sonar.qualitygate.wait`); i rilievi si chiudono nel codice o con un falso positivo motivato. Il server MCP SonarQube resta uno strumento facoltativo dell'agente.
 
 ## Tooling
 
