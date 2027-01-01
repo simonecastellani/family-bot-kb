@@ -49,6 +49,10 @@ L'analisi gira in CI nel job `python` di `ci.yml`, dopo i test: `SonarSource/son
 
 L'Automatic Analysis di SonarCloud è disattivata: due analisi sullo stesso progetto si sovrascrivono. Fino a M20 il quality gate è solo **segnalante** (nessun `sonar.qualitygate.wait`); i rilievi si chiudono nel codice o con un falso positivo motivato. Il server MCP SonarQube resta uno strumento facoltativo dell'agente.
 
+## Pipeline e container (M17)
+
+Le `uses:` dei workflow sono pinnate a commit SHA (commento con il tag); i permessi sono a livello job (`id-token: write` solo sui job che usano `google-github-actions/auth`); `npm ci --ignore-scripts`, Firebase CLI installata con `npm install --global --ignore-scripts firebase-tools@15.37.0`, `uv sync --frozen --no-build` per le dipendenze e `uv run --frozen --no-build` per i tool. Nel `Dockerfile` l'ultimo `uv sync` resta senza `--no-build` perché deve buildare il progetto locale (metadati di versione): falso positivo motivato in SonarCloud; stessa cosa per i due `secrets:S6694` sul Mongo locale del CI.
+
 ## Tooling
 
 - Python ≥ 3.12, con type hints ovunque.
