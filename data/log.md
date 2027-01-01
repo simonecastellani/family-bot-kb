@@ -1,5 +1,9 @@
 # Log
 
+## 2027-01-01T16:25:55Z
+
+concept_patch: progetto/roadmap
+
 ## 2027-01-01T16:25:43Z
 
 concept_patch: sviluppo/qualita
