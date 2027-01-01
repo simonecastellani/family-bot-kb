@@ -1,5 +1,9 @@
 # Log
 
+## 2027-01-01T16:16:46Z
+
+concept_patch: progetto/roadmap
+
 ## 2026-12-23T23:25:56Z
 
 kb-doctor: findings 0 -> 0, fixable 0 -> 0, review 8 -> 1, open_markers 0 -> 0 Added terms to glossary.yaml (operator-approved): M4, M5, M8, M13, IAM, OCR, SPA — closes 7 glossary_gap review items. Observation map_misfit on architettura/agente: decided to leave as is (architectural page; links to progetto reflect the description).
