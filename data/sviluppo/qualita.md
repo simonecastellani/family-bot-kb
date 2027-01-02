@@ -47,7 +47,7 @@ Un solo workflow, `.github/workflows/ci.yml`, su `ubuntu-latest`, con due job in
 
 L'analisi gira in CI nel job `python` di `ci.yml`, dopo i test: `SonarSource/sonarqube-scan-action` pinnata a commit SHA (`v9.0.0`), `SONAR_TOKEN` come secret GitHub (i PR da fork lo saltano). `sonar-project.properties` fissa progetto (`simonecastellani_family-bot`), organizzazione (`simonecastellani`), sorgenti (`app`, `dashboard/src`, `.github`, `Dockerfile`, `docker-compose.yml`), test (`tests`), esclusioni e il report di copertura Python da `pytest-cov`.
 
-L'Automatic Analysis di SonarCloud è disattivata: due analisi sullo stesso progetto si sovrascrivono. Fino a M20 il quality gate è solo **segnalante** (nessun `sonar.qualitygate.wait`); i rilievi si chiudono nel codice o con un falso positivo motivato. Il server MCP SonarQube resta uno strumento facoltativo dell'agente.
+L'Automatic Analysis di SonarCloud è disattivata: due analisi sullo stesso progetto si sovrascrivono. Dal M20 il quality gate è **bloccante**: `sonar.qualitygate.wait=true` in `sonar-project.properties` fa attendere lo scan e fallire il job `python` quando il gate non passa; i rilievi si chiudono nel codice o con un falso positivo motivato. Il server MCP SonarQube resta uno strumento facoltativo dell'agente.
 
 ## Pipeline e container (M17)
 
