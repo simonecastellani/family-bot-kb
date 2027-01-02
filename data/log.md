@@ -1,5 +1,9 @@
 # Log
 
+## 2027-01-02T11:09:52Z
+
+[sessions/2027-01-02-m20-gate-blocante] # M20 — SonarCloud gate bloccante - `sonar.qualitygate.wait=true` in `sonar-project.properties`; commento CI aggiornato. - Quality gate bloccante documentato in primer §3/§12, AGENTS.md e KB (`sviluppo/qualita`). - Verifica negativa: PR #1 temporanea con `python:S1143` su `app/core/gate_probe.py` coperto al 100%; CI `python` fallita sul gate (QUALITY GATE STATUS: FAILED), `new_reliability_rating` 4 contro soglia 1, copertura nuovo codice OK 100%. PR chiusa senza merge, branch eliminato, `main` verde. - Rilascio `v0.29.0` (M16–M20): API `family-bot-api-00082-ced`, worker `family-bot-worker-00047-c5q`, `/livez` risponde `0.29.0`. - Restano modifiche non correlate nel working tree: `deploy/worker.env.yaml`, `docs/gcp-inventory.md`.
+
 ## 2027-01-02T11:09:37Z
 
 concept_patch: progetto/roadmap
